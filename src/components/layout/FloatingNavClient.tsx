@@ -27,7 +27,7 @@ export function FloatingNavClient({ user }: { user: NavUser | null }) {
     <header className="sticky top-0 z-40 px-4 pt-4 pb-2 sm:px-6">
       <div className="mx-auto max-w-5xl">
         {/* Botostart-inspired Floating Capsule Navbar */}
-        <div className="flex h-[62px] items-center justify-between gap-3 rounded-full border border-paper-200/95 bg-white/92 px-3 shadow-[0_14px_38px_-16px_rgba(20,24,31,0.16)] backdrop-blur-xl sm:px-4">
+        <div className="flex h-[62px] items-center justify-between gap-3 rounded-full border border-paper-200 bg-white/95 px-3 shadow-[0_14px_38px_-16px_rgba(20,24,31,0.2)] backdrop-blur-xl dark:border-[#2c3645] dark:bg-[#161c23]/95 sm:px-4">
           {/* Right Side: Circular Glossy Brand Emblem + Featured Outlined Pill Link */}
           <div className="flex items-center gap-2.5 sm:gap-3.5">
             <Link
