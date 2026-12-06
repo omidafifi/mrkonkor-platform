@@ -19,5 +19,17 @@ npm run dev        # اجرا روی http://localhost:3000
 - `KONKOOR20` یا `SHARIF20` (۲۰٪ تخفیف)
 - `WELCOME10` (۱۰٪ تخفیف)
 
+## فعال‌سازی درگاه واقعی زرین‌پال (فقط ۲ خط در `.env`)
+کل فرآیند درگاه پرداخت **Zarinpal REST API v4** (ایجاد سفارش، دریافت `Authority`، هدایت به `StartPay`، تایید سمت سرور `verify.json` با مبلغ دیتابیس، جلوگیری از تکرار و نمایش رسید با `RefID`) آماده است. برای فعال‌سازی فروش واقعی فقط این دو خط را در فایل `.env` تنظیم کنید:
+
+```env
+ZARINPAL_MODE="production"
+ZARINPAL_MERCHANT_ID="کد-مرچنت-۳۶-کاراکتری-شما-از-پنل-زرین‌پال"
+```
+
+- برای تست با سندباکس رسمی زرین‌پال: `ZARINPAL_MODE="sandbox"`
+- برای تست آفلاین لوکال بدون نیاز به مرچنت: `ZARINPAL_MODE="mock"`
+- آدرس بازگشت خودکار (Callback URL): `https://YOUR-DOMAIN/api/payments/zarinpal/verify`
+
 ## انتقال دیتابیس به PostgreSQL در محیط Production
 در فایل `prisma/schema.prisma` مقدار `provider` را از `"sqlite"` به `"postgresql"` تغییر داده و `DATABASE_URL` را در `.env` به آدرس PostgreSQL متصل کنید و دستور `npm run db:setup` را اجرا نمایید.

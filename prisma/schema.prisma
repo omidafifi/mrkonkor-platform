@@ -255,16 +255,21 @@ model SubscriptionPlan {
 }
 
 model Payment {
-  id          String           @id @default(cuid())
-  userId      String
-  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  planId      String
-  plan        SubscriptionPlan @relation(fields: [planId], references: [id])
-  amountToman Int
-  couponCode  String?
-  status      String           @default("PAID") // PENDING | PAID | FAILED
-  refId       String
-  createdAt   DateTime         @default(now())
+  id           String           @id @default(cuid())
+  userId       String
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId       String
+  plan         SubscriptionPlan @relation(fields: [planId], references: [id])
+  amountToman  Int
+  couponCode   String?
+  gateway      String           @default("ZARINPAL")
+  authority    String?          @unique
+  status       String           @default("PENDING") // PENDING | PAID | FAILED | CANCELED
+  refId        String?
+  cardPan      String?
+  errorMessage String?
+  verifiedAt   DateTime?
+  createdAt    DateTime         @default(now())
 }
 
 model BlogPost {

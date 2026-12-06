@@ -42,7 +42,7 @@ const STUDENT_NAV = [
   { href: "/dashboard/final-exams", label: "تمرین امتحان نهایی", icon: FileText },
   { href: "/dashboard/reports", label: "کارنامه‌ها و تحلیل", icon: BarChart3 },
   { href: "/dashboard/club", label: "باشگاه پیشرفت", icon: Trophy },
-  { href: "/pricing", label: "اشتراک و ارتقا", icon: CreditCard },
+  { href: "/dashboard/billing", label: "اشتراک و تراکنش‌ها", icon: CreditCard },
 ];
 
 const TEACHER_NAV = [
