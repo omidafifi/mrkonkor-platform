@@ -3,8 +3,10 @@ import { ArrowLeft, Check, ChevronDown, Clock, FileText } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HeroInteractiveQuestion } from "@/components/home/HeroInteractiveQuestion";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { prisma } from "@/lib/db";
 import { formatToman, toPersianDigits } from "@/lib/utils";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -42,8 +44,51 @@ export default async function HomePage() {
       }
     : null;
 
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    inLanguage: "fa-IR",
+  };
+
+  const faqItems = [
+    {
+      q: "تست رایگان ۲۴ ساعته چطور فعال می‌شود؟",
+      a: "بلافاصله پس از ورود با شماره موبایل، بدون نیاز به وارد کردن اطلاعات بانکی، دسترسی ۲۴ ساعته برای استفاده از بانک سوال، آزمون‌ساز و کارنامه برای شما باز می‌شود.",
+    },
+    {
+      q: "فرمول‌های ریاضی، فیزیک و شیمی در گوشی موبایل هم درست نمایش داده می‌شوند؟",
+      a: "بله، تمامی صورت سوالات و پاسخ‌های تشریحی با موتور استاندارد KaTeX و ایزوله‌سازی چپ‌به‌راست فرمول در دل متن فارسی رندر می‌شوند و هیچ به‌هم‌ریختگی در موبایل یا دسکتاپ ندارند.",
+    },
+    {
+      q: "دبیران چطور می‌توانند آزمون PDF برگزار کنند؟",
+      a: "در پنل دبیر کافیست کلاس بسازید، لینک فایل PDF دفترچه و کلید سوالات را وارد کنید تا دانش‌آموزان در پاسخ‌برگ دیجیتال شرکت کرده و کارنامه رتبه‌بندی و تراز کلاسی به‌صورت آنی صادر شود.",
+    },
+    {
+      q: "آیا امکان تخفیف برای خرید اشتراک وجود دارد؟",
+      a: "بله، در صفحه تعرفه‌ها می‌توانید از کد تخفیف KONKOOR20 برای ۲۰ درصد تخفیف استفاده کنید.",
+    },
+  ];
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-paper-50 text-ink-950">
+      <JsonLd data={orgSchema} />
+      <JsonLd data={faqSchema} />
       <SiteHeader />
 
       {/* HERO: Paper-grid editorial layout with REAL interactive Konkoor question */}

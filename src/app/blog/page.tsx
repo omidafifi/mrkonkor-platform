@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -6,6 +7,13 @@ import { prisma } from "@/lib/db";
 import { toPersianDigits } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "مجله آموزشی، بودجه‌بندی آزمون‌ها و مشاوره کنکور",
+  description:
+    "بودجه‌بندی آزمون‌های آزمایشی قلم‌چی، ماز و گزینه دو، استراتژی کسب نمره ۲۰ امتحان نهایی و روش‌های مدیریت زمان کنکور.",
+  alternates: { canonical: "/blog" },
+};
 
 export default async function BlogIndexPage() {
   const posts = await prisma.blogPost.findMany({

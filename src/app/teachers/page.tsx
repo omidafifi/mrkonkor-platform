@@ -1,11 +1,31 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL, SITE_NAME } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "پنل دبیر، مشاور تحصیلی و مدرسه — آزمون‌ساز و آزمون PDF",
+  description:
+    "مدیریت کلاس‌ها، ساخت آزمون هماهنگ از بانک سوال یا دفترچه PDF، محاسبه خودکار تراز و رتبه کلاسی و ساخت آزمون از مباحث ضعیف دانش‌آموزان.",
+  alternates: { canonical: "/teachers" },
+};
 
 export default function TeachersLandingPage() {
+  const teacherSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: `پنل دبیر، مشاور و مدرسه ${SITE_NAME}`,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Web",
+    url: `${SITE_URL}/teachers`,
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-paper-50">
+      <JsonLd data={teacherSchema} />
       <SiteHeader />
       <main className="flex-1">
         <section className="bg-exam-grid-dark border-b border-white/10 py-16 text-white">

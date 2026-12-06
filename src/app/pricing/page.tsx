@@ -1,10 +1,20 @@
+import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PricingClient } from "@/components/pricing/PricingClient";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
+import { SITE_URL, SITE_NAME } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "تعرفه و اشتراک بانک سوال و آزمون‌ساز",
+  description:
+    "مقایسه تعرفه اشتراک‌های دانش‌آموزی (ماهانه، فصلی، سالانه) و پنل دبیران، مشاوران و مدارس همراه با ۲۴ ساعت تست رایگان.",
+  alternates: { canonical: "/pricing" },
+};
 
 export default async function PricingPage() {
   const [plans, user] = await Promise.all([
@@ -17,8 +27,23 @@ export default async function PricingPage() {
     features: JSON.parse(p.featuresJson || "[]") as string[],
   }));
 
+  const offerSchema = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: `تعرفه اشتراک ${SITE_NAME}`,
+    url: `${SITE_URL}/pricing`,
+    itemListElement: serialized.map((p) => ({
+      "@type": "Offer",
+      name: p.title,
+      price: p.priceToman * 10,
+      priceCurrency: "IRR",
+      availability: "https://schema.org/InStock",
+    })),
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-paper-50">
+      <JsonLd data={offerSchema} />
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-14 sm:px-6">
         <div className="mx-auto mb-10 max-w-2xl text-center">

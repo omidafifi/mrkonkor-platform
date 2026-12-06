@@ -1,11 +1,63 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo";
+
+export const viewport: Viewport = {
+  themeColor: "#0F5C52",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  title: "آقای کنکور | بانک سوال، آزمون هوشمند و آزمون‌ساز تخصصی کنکور",
-  description:
-    "پلتفرم هوشمند بانک تست دهم تا دوازدهم (تجربی، ریاضی، انسانی)، آزمون‌ساز شخصی، آزمون هوشمند تطبیقی، تمرین امتحان نهایی و پنل دبیران، مشاوران و مدارس.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | بانک سوال، آزمون هوشمند و آزمون‌ساز تخصصی کنکور`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "بانک سوال کنکور",
+    "آزمون ساز کنکور",
+    "آزمون هوشمند",
+    "بانک تست دوازدهم",
+    "بانک تست تجربی",
+    "بانک تست ریاضی",
+    "امتحان نهایی دوازدهم",
+    "کارنامه تحلیلی کنکور",
+    "پنل دبیر و مشاور",
+    "آقای کنکور",
+  ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "fa_IR",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} | بانک سوال، آزمون هوشمند و آزمون‌ساز تخصصی کنکور`,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} | بانک سوال و آزمون‌ساز کنکور`,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -21,7 +73,7 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
         />
       </head>
-      <body className="min-h-screen bg-slate-50 font-sans text-slate-900">
+      <body className="min-h-screen bg-paper-50 font-sans text-ink-950">
         {children}
       </body>
     </html>

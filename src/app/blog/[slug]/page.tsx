@@ -1,13 +1,41 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock, ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { prisma } from "@/lib/db";
 import { toPersianDigits } from "@/lib/utils";
 import { MathText } from "@/components/math/MathText";
+import { SITE_URL, SITE_NAME } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await prisma.blogPost.findUnique({ where: { slug } });
+  if (!post) return { title: "مقاله یافت نشد" };
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      type: "article",
+      locale: "fa_IR",
+      url: `${SITE_URL}/blog/${post.slug}`,
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.publishedAt.toISOString(),
+      section: post.category,
+    },
+  };
+}
 
 export default async function BlogPostPage({
   params,
@@ -18,17 +46,44 @@ export default async function BlogPostPage({
   const post = await prisma.blogPost.findUnique({ where: { slug } });
   if (!post) notFound();
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    inLanguage: "fa-IR",
+    datePublished: post.publishedAt.toISOString(),
+    author: { "@type": "Organization", name: SITE_NAME },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "صفحه اصلی", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "مجله و بودجه‌بندی", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: `${SITE_URL}/blog/${post.slug}` },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-paper-50">
+      <JsonLd data={articleSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-600 hover:text-brand-600"
-        >
-          <ArrowRight className="h-4 w-4" />
-          بازگشت به آرشیو مقالات
-        </Link>
+        <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-xs text-ink-600">
+          <Link href="/" className="hover:text-brand-600">
+            خانه
+          </Link>
+          <span>/</span>
+          <Link href="/blog" className="inline-flex items-center gap-1 hover:text-brand-600">
+            <ArrowRight className="h-3.5 w-3.5" />
+            مجله و بودجه‌بندی
+          </Link>
+        </nav>
 
         <article className="mt-6 rounded-2xl border border-paper-200 bg-white p-6 sm:p-10">
           <div className="mb-4 flex items-center gap-3 text-xs">

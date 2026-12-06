@@ -26,27 +26,32 @@ export function SiteFooter() {
 
           <div className="md:col-span-2">
             <h3 className="mb-3.5 text-xs font-extrabold tracking-wide text-white">
-              بخش دانش‌آموزان
+              بانک سوال دروس
             </h3>
             <ul className="space-y-2.5 text-xs text-paper-300/80">
               <li>
-                <Link href="/dashboard/question-bank" className="hover:text-white">
-                  بانک سوال و تست
+                <Link href="/subjects/bio-12" className="hover:text-white">
+                  بانک تست زیست‌شناسی ۳
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard/exam-builder" className="hover:text-white">
-                  آزمون‌ساز شخصی
+                <Link href="/subjects/chem-12" className="hover:text-white">
+                  بانک تست شیمی ۳
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard/smart-exam" className="hover:text-white">
-                  آزمون هوشمند جبرانی
+                <Link href="/subjects/phys-12" className="hover:text-white">
+                  بانک تست فیزیک ۳
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard/final-exams" className="hover:text-white">
-                  تمرین امتحان نهایی
+                <Link href="/subjects/math-12" className="hover:text-white">
+                  بانک تست ریاضی ۳
+                </Link>
+              </li>
+              <li>
+                <Link href="/subjects/calc-12" className="hover:text-white">
+                  بانک تست حسابان ۲
                 </Link>
               </li>
             </ul>
