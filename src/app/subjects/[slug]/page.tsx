@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { NotebookBackdrop } from "@/components/ui/NotebookBackdrop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MathText } from "@/components/math/MathText";
 import { prisma } from "@/lib/db";
@@ -114,7 +115,9 @@ export default async function SubjectSeoPage({
           <span className="font-bold text-ink-950">{subject.name}</span>
         </nav>
 
-        <div className="rounded-2xl border border-paper-200 bg-white p-6 sm:p-8">
+        <div className="relative overflow-hidden rounded-2xl border border-paper-200 bg-white p-6 sm:p-8">
+          <NotebookBackdrop opacityClass="opacity-[0.15]" fade="left" />
+          <div className="relative z-10">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-brand-700">
             <span>{subject.major.name}</span>
             <span className="text-paper-300">•</span>
@@ -146,6 +149,7 @@ export default async function SubjectSeoPage({
             >
               ساخت آزمون زمان‌دار از {subject.name}
             </Link>
+          </div>
           </div>
         </div>
 

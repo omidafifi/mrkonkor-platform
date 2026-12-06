@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { NotebookBackdrop } from "@/components/ui/NotebookBackdrop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/seo";
 
@@ -28,8 +29,14 @@ export default function TeachersLandingPage() {
       <JsonLd data={teacherSchema} />
       <SiteHeader />
       <main className="flex-1">
-        <section className="bg-exam-grid-dark border-b border-white/10 py-16 text-white">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <section className="relative overflow-hidden border-b border-white/10 bg-ink-950 py-20 text-white">
+          <img
+            src="/images/mentor-desk.jpg"
+            alt="میز کار دبیران و مشاوران"
+            className="absolute inset-0 h-full w-full object-cover opacity-35"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(270deg,rgba(20,24,31,0.92)_0%,rgba(20,24,31,0.72)_65%,rgba(20,24,31,0.45)_100%)]" />
+          <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-3xl space-y-5">
               <div className="inline-block border-r-2 border-terracotta-500 pr-3 text-xs font-bold text-paper-300">
                 پنل تخصصی دبیران، مشاوران تحصیلی و مدارس
@@ -59,8 +66,9 @@ export default function TeachersLandingPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <section className="relative mx-auto max-w-6xl overflow-hidden px-4 py-16 sm:px-6">
+          <NotebookBackdrop opacityClass="opacity-[0.09]" fade="soft" />
+          <div className="relative z-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 num: "۰۱",

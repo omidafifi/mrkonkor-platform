@@ -281,14 +281,14 @@ export default function AuthPage() {
         </div>
       </div>
 
-      {/* Left Column: Photo-Backed Deep Teal Editorial Panel */}
+      {/* Left Column: Handwritten Notebook Photo Panel (Zero AI Faces!) */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-ink-950 p-12 text-white lg:col-span-5 lg:flex">
         <img
-          src="/images/student-focus.jpg"
-          alt="فضای مطالعه آرام آقای کنکور"
-          className="absolute inset-0 h-full w-full object-cover opacity-45"
+          src="/images/notebook-sheet.jpg"
+          alt="برگه جزوه و فرمول‌های کنکوری آقای کنکور"
+          className="absolute inset-0 h-full w-full object-cover opacity-25"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,92,82,0.82)_0%,rgba(20,24,31,0.92)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,92,82,0.88)_0%,rgba(20,24,31,0.94)_100%)]" />
 
         <div className="relative z-10 text-xs font-bold text-brand-200">
           سامانه جامع آمادگی کنکور ۱۴۰۵ و امتحانات نهایی

@@ -23,12 +23,23 @@ export default async function BlogIndexPage() {
   return (
     <div className="flex min-h-screen flex-col bg-paper-50">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-14 sm:px-6">
-        <div className="mb-10 border-b border-paper-200 pb-6">
-          <div className="text-xs font-bold text-terracotta-600">مجله آموزشی و بودجه‌بندی</div>
-          <h1 className="mt-1.5 text-3xl font-black text-ink-950">
-            یادداشت‌های کنکور، بودجه‌بندی و امتحان نهایی
-          </h1>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
+        <div className="relative mb-10 overflow-hidden rounded-3xl border border-paper-300 bg-ink-950 p-7 text-white sm:p-10">
+          <img
+            src="/images/campus-dream.jpg"
+            alt="مجله آموزشی و بودجه‌بندی کنکور"
+            className="absolute inset-0 h-full w-full object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(270deg,rgba(20,24,31,0.9)_0%,rgba(20,24,31,0.55)_100%)]" />
+          <div className="relative z-10 max-w-2xl">
+            <div className="text-xs font-bold text-terracotta-100">مجله آموزشی و بودجه‌بندی</div>
+            <h1 className="mt-2 text-2xl font-black sm:text-3xl">
+              یادداشت‌های کنکور، بودجه‌بندی و امتحان نهایی
+            </h1>
+            <p className="mt-2 text-xs leading-7 text-paper-200/90">
+              برنامه‌ریزی دوهفته‌ای منطبق بر آزمون‌های آزمایشی و تکنیک‌های افزایش تراز.
+            </p>
+          </div>
         </div>
 
         <div className="divide-y divide-paper-200 border-b border-paper-200">

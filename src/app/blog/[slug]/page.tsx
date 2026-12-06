@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Clock, ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { NotebookBackdrop } from "@/components/ui/NotebookBackdrop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { prisma } from "@/lib/db";
 import { toPersianDigits } from "@/lib/utils";
@@ -85,7 +86,9 @@ export default async function BlogPostPage({
           </Link>
         </nav>
 
-        <article className="mt-6 rounded-2xl border border-paper-200 bg-white p-6 sm:p-10">
+        <article className="relative mt-6 overflow-hidden rounded-2xl border border-paper-200 bg-white p-6 sm:p-10">
+          <NotebookBackdrop opacityClass="opacity-[0.07]" fade="bottom" />
+          <div className="relative z-10">
           <div className="mb-4 flex items-center gap-3 text-xs">
             <span className="font-bold text-brand-600">{post.category}</span>
             <span className="text-paper-300">•</span>
@@ -138,6 +141,7 @@ export default async function BlogPostPage({
               شروع تمرین
               <ArrowLeft className="h-3.5 w-3.5" />
             </Link>
+          </div>
           </div>
         </article>
       </main>

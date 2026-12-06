@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { KonkoorLabWidget } from "@/components/home/KonkoorLabWidget";
 import { EditorialStoryboard } from "@/components/home/EditorialStoryboard";
 import { PricingClient } from "@/components/pricing/PricingClient";
+import { NotebookBackdrop } from "@/components/ui/NotebookBackdrop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
@@ -181,8 +182,9 @@ export default async function HomePage() {
       </section>
 
       {/* 2. SIGNATURE HOOK FEATURE: Interactive Taraz Simulator + 3-Test Diagnostic Lab */}
-      <section id="konkoor-lab" className="py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section id="konkoor-lab" className="relative overflow-hidden py-12 sm:py-16">
+        <NotebookBackdrop opacityClass="opacity-[0.11]" fade="soft" />
+        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           <KonkoorLabWidget diagnosticQuestions={diagnosticQuestions} />
         </div>
       </section>
@@ -259,12 +261,12 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Large Editorial Portrait Photo Side */}
+            {/* Large Documentary Teacher Desk Photo Side (Zero AI Faces!) */}
             <div className="lg:col-span-6">
               <div className="relative overflow-hidden rounded-[26px] border border-paper-300 bg-ink-950">
                 <img
-                  src="/images/mentor-studio.jpg"
-                  alt="پنل دبیران و مشاوران آقای کنکور"
+                  src="/images/mentor-desk.jpg"
+                  alt="میز کار دبیر، دفترچه آزمون و جزوه دست‌نویس آقای کنکور"
                   className="h-[420px] w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
@@ -365,8 +367,9 @@ export default async function HomePage() {
       </section>
 
       {/* 6. INLINE INTERACTIVE PRICING (Student & Teacher Switcher + Zarinpal) */}
-      <section className="mt-12 border-t border-paper-200 bg-white py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section className="relative mt-12 overflow-hidden border-t border-paper-200 bg-white py-20">
+        <NotebookBackdrop opacityClass="opacity-[0.09]" fade="bottom" />
+        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto mb-10 max-w-2xl text-center">
             <div className="text-xs font-bold text-terracotta-600">پرداخت امن زرین‌پال</div>
             <h2 className="mt-1.5 text-2xl font-black text-ink-950 sm:text-3xl">
@@ -385,8 +388,9 @@ export default async function HomePage() {
       </section>
 
       {/* 7. CLEAN ACCORDION FAQ */}
-      <section className="border-t border-paper-200 bg-paper-50 py-16">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+      <section className="relative overflow-hidden border-t border-paper-200 bg-paper-50 py-16">
+        <NotebookBackdrop opacityClass="opacity-[0.08]" fade="left" />
+        <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="mb-8 text-center text-2xl font-black text-ink-950">
             پرسش‌های متداول
           </h2>

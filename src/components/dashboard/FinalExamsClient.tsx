@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { FileText, CheckCircle2, Eye, Award } from "lucide-react";
 import { MathText } from "@/components/math/MathText";
+import { NotebookBackdrop } from "@/components/ui/NotebookBackdrop";
 import { toPersianDigits } from "@/lib/utils";
 
 interface DescriptiveQuestion {
@@ -27,8 +28,10 @@ export function FinalExamsClient({ questions }: { questions: DescriptiveQuestion
 
   return (
     <div className="space-y-6">
-      {/* Live Self-Evaluation Score Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-brand-200 bg-brand-50/60 p-5 sm:flex-row sm:items-center">
+      {/* Live Self-Evaluation Score Banner with Subtle Lined Notebook Sheet */}
+      <div className="relative overflow-hidden rounded-2xl border border-brand-200 bg-brand-50/60 p-5">
+        <NotebookBackdrop opacityClass="opacity-[0.14]" fade="left" />
+        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white">
             <Award className="h-5 w-5" />
@@ -47,6 +50,7 @@ export function FinalExamsClient({ questions }: { questions: DescriptiveQuestion
           <div className="text-2xl font-black text-brand-700 tabular-nums-fa">
             {toPersianDigits(scaledOutOf20)} <span className="text-xs text-ink-400">/ ۲۰</span>
           </div>
+        </div>
         </div>
       </div>
 

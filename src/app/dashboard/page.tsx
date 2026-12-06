@@ -12,6 +12,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { toPersianDigits } from "@/lib/utils";
 import { TarazTrendChart, JoinClassroomCard } from "@/components/dashboard/OverviewCharts";
+import { NotebookBackdrop } from "@/components/ui/NotebookBackdrop";
 
 export const dynamic = "force-dynamic";
 
@@ -79,31 +80,34 @@ export default async function StudentDashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Grounded Editorial Header Bar (No Neon Gradient!) */}
-      <div className="flex flex-col justify-between gap-4 border-b border-paper-200 pb-5 sm:flex-row sm:items-end">
-        <div>
-          <div className="text-xs font-semibold text-ink-600">
-            {user.major?.name || "علوم تجربی"} • پایه {toPersianDigits(user.grade)}
+      {/* Grounded Editorial Header Card with Subtle Handwritten Notebook Backdrop */}
+      <div className="relative overflow-hidden rounded-2xl border border-paper-200 bg-white p-6">
+        <NotebookBackdrop opacityClass="opacity-[0.13]" fade="left" />
+        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div className="text-xs font-semibold text-ink-600">
+              {user.major?.name || "علوم تجربی"} • پایه {toPersianDigits(user.grade)}
+            </div>
+            <h1 className="mt-1 text-2xl font-black text-ink-950">
+              میز کار {user.fullName}
+            </h1>
           </div>
-          <h1 className="mt-1 text-2xl font-black text-ink-950">
-            میز کار {user.fullName}
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href="/dashboard/smart-exam"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-700"
-          >
-            <BrainCircuit className="h-4 w-4" />
-            آزمون هوشمند جبرانی
-          </Link>
-          <Link
-            href="/dashboard/exam-builder"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-paper-300 bg-white px-4 py-2.5 text-xs font-bold text-ink-800 transition hover:border-ink-950"
-          >
-            <SlidersHorizontal className="h-4 w-4" />
-            آزمون‌ساز شخصی
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/dashboard/smart-exam"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-700"
+            >
+              <BrainCircuit className="h-4 w-4" />
+              آزمون هوشمند جبرانی
+            </Link>
+            <Link
+              href="/dashboard/exam-builder"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-paper-300 bg-white px-4 py-2.5 text-xs font-bold text-ink-800 transition hover:border-ink-950"
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+              آزمون‌ساز شخصی
+            </Link>
+          </div>
         </div>
       </div>
 
