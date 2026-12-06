@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-vazirmatn: "Vazirmatn", Tahoma, Arial, sans-serif;
+  }
+
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+    font-family: var(--font-vazirmatn);
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-feature-settings: "ss01";
+  }
+}
+
+/* Ensure KaTeX math expressions render cleanly LTR inside RTL Persian text */
+.katex-inline,
+.katex-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.katex-inline {
+  display: inline-block;
+  margin: 0 0.15rem;
+}
+
+.katex-block {
+  display: block;
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

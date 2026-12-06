@@ -1,0 +1,279 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String    @id @default(cuid())
+  phone          String    @unique
+  fullName       String
+  role           String    @default("STUDENT") // STUDENT | TEACHER | ADVISOR | SCHOOL_ADMIN | ADMIN
+  majorId        String?
+  major          Major?    @relation(fields: [majorId], references: [id])
+  grade          Int       @default(12) // 10 | 11 | 12 | 13 (پشت کنکور)
+  xpPoints       Int       @default(120)
+  streakDays     Int       @default(1)
+  trialExpiresAt DateTime?
+  planType       String    @default("FREE_TRIAL") // FREE_TRIAL | MONTHLY | SEASONAL | ANNUAL | ORG
+  planExpiresAt  DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  bookmarks         QuestionBookmark[]
+  reports           QuestionReport[]
+  topicMasteries    UserTopicMastery[]
+  createdExams      Exam[]             @relation("ExamCreator")
+  attempts          ExamAttempt[]
+  ownedClassrooms   Classroom[]        @relation("ClassroomTeacher")
+  classMemberships  ClassMember[]
+  payments          Payment[]
+}
+
+model OtpCode {
+  id        String   @id @default(cuid())
+  phone     String
+  code      String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([phone])
+}
+
+model Major {
+  id         String      @id @default(cuid())
+  slug       String      @unique
+  name       String
+  subjects   Subject[]
+  users      User[]
+  classrooms Classroom[]
+}
+
+model Subject {
+  id      String  @id @default(cuid())
+  slug    String  @unique
+  name    String
+  majorId String
+  major   Major   @relation(fields: [majorId], references: [id])
+  grade   Int // 10 | 11 | 12
+  weight  Int     @default(4) // ضریب درسی
+  color   String  @default("#2b7fff")
+  topics  Topic[]
+}
+
+model Topic {
+  id           String             @id @default(cuid())
+  title        String
+  chapterTitle String
+  subjectId    String
+  subject      Subject            @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  orderIndex   Int                @default(1)
+  questions    Question[]
+  masteries    UserTopicMastery[]
+}
+
+model Question {
+  id               String             @id @default(cuid())
+  topicId          String
+  topic            Topic              @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  type             String             @default("MCQ") // MCQ | DESCRIPTIVE
+  difficulty       Int                @default(3) // 1..5
+  sourceType       String             @default("KONKOOR") // KONKOOR | FINAL_EXAM | AUTHORED
+  sourceYear       Int                @default(1403)
+  sourceLabel      String             @default("کنکور سراسری ۱۴۰۳")
+  bodyMarkdown     String
+  optionsJson      String             @default("[]") // JSON array of 4 strings for MCQ
+  correctOption    Int                @default(0) // 0..3
+  solutionMarkdown String
+  rubricScore      Float              @default(1.0) // بارم سوال تشریحی امتحان نهایی
+  avgTimeSec       Int                @default(75)
+  status           String             @default("PUBLISHED") // PUBLISHED | DRAFT
+  statsAttempts    Int                @default(0)
+  statsCorrect     Int                @default(0)
+  createdAt        DateTime           @default(now())
+
+  bookmarks      QuestionBookmark[]
+  reports        QuestionReport[]
+  examQuestions  ExamQuestion[]
+  attemptAnswers AttemptAnswer[]
+}
+
+model QuestionBookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  note       String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, questionId])
+}
+
+model QuestionReport {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  reason     String
+  status     String   @default("OPEN") // OPEN | RESOLVED
+  createdAt  DateTime @default(now())
+}
+
+model UserTopicMastery {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topicId       String
+  topic         Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  totalAnswered Int      @default(0)
+  correctCount  Int      @default(0)
+  masteryScore  Float    @default(50) // 0..100
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, topicId])
+}
+
+model Classroom {
+  id                String        @id @default(cuid())
+  teacherId         String
+  teacher           User          @relation("ClassroomTeacher", fields: [teacherId], references: [id], onDelete: Cascade)
+  title             String
+  code              String        @unique
+  description       String        @default("")
+  majorId           String?
+  major             Major?        @relation(fields: [majorId], references: [id])
+  grade             Int           @default(12)
+  strategicPlanJson String        @default("[]")
+  createdAt         DateTime      @default(now())
+
+  members ClassMember[]
+  exams   Exam[]
+}
+
+model ClassMember {
+  id          String    @id @default(cuid())
+  classroomId String
+  classroom   Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  studentId   String
+  student     User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  joinedAt    DateTime  @default(now())
+
+  @@unique([classroomId, studentId])
+}
+
+model Exam {
+  id              String         @id @default(cuid())
+  creatorId       String
+  creator         User           @relation("ExamCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  classroomId     String?
+  classroom       Classroom?     @relation(fields: [classroomId], references: [id], onDelete: SetNull)
+  mode            String         @default("CUSTOM") // CUSTOM | SMART_ADAPTIVE | CLASS_SYNC | PDF_BASED | FINAL_PRACTICE
+  title           String
+  description     String         @default("")
+  durationSec     Int            @default(1800)
+  negativeMarking Boolean        @default(true)
+  pdfQuestionUrl  String?
+  pdfAnswerUrl    String?
+  answerKeyJson   String         @default("[]") // for PDF_BASED exams
+  startsAt        DateTime?
+  endsAt          DateTime?
+  isPublished     Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+
+  questions ExamQuestion[]
+  attempts  ExamAttempt[]
+}
+
+model ExamQuestion {
+  id          String   @id @default(cuid())
+  examId      String
+  exam        Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  questionId  String
+  question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  orderIndex  Int
+  bookletName String   @default("دفترچه اختصاصی")
+  weight      Float    @default(1.0)
+
+  @@unique([examId, questionId])
+}
+
+model ExamAttempt {
+  id             String          @id @default(cuid())
+  examId         String
+  exam           Exam            @relation(fields: [examId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status         String          @default("IN_PROGRESS") // IN_PROGRESS | SUBMITTED
+  startedAt      DateTime        @default(now())
+  submittedAt    DateTime?
+  scorePercent   Float           @default(0)
+  taraz          Int             @default(5000)
+  rank           Int?
+  totalQuestions Int             @default(0)
+  correctCount   Int             @default(0)
+  wrongCount     Int             @default(0)
+  blankCount     Int             @default(0)
+  doubtfulCount  Int             @default(0)
+  analyticsJson  String          @default("{}")
+
+  answers AttemptAnswer[]
+}
+
+model AttemptAnswer {
+  id                String      @id @default(cuid())
+  attemptId         String
+  attempt           ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId        String
+  question          Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedOption    Int?
+  descriptiveAnswer String?
+  selfScore         Float?
+  isCorrect         Boolean?
+  isDoubtful        Boolean     @default(false)
+  timeSpentSec      Int         @default(0)
+
+  @@unique([attemptId, questionId])
+}
+
+model SubscriptionPlan {
+  id                 String    @id @default(cuid())
+  slug               String    @unique
+  title              String
+  audience           String    @default("STUDENT") // STUDENT | TEACHER
+  durationDays       Int
+  priceToman         Int
+  originalPriceToman Int?
+  featuresJson       String    @default("[]")
+  isPopular          Boolean   @default(false)
+  payments           Payment[]
+}
+
+model Payment {
+  id          String           @id @default(cuid())
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId      String
+  plan        SubscriptionPlan @relation(fields: [planId], references: [id])
+  amountToman Int
+  couponCode  String?
+  status      String           @default("PAID") // PENDING | PAID | FAILED
+  refId       String
+  createdAt   DateTime         @default(now())
+}
+
+model BlogPost {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  category        String
+  excerpt         String
+  contentMarkdown String
+  readingTimeMin  Int      @default(5)
+  publishedAt     DateTime @default(now())
+}
