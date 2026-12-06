@@ -13,6 +13,7 @@ import {
   FileText,
 } from "lucide-react";
 import { MathText } from "@/components/math/MathText";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { formatDuration, toPersianDigits } from "@/lib/utils";
 
 interface LiveQuestion {
@@ -182,6 +183,7 @@ export function LiveExamClient({
           </div>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle compact />
             <div
               className={`flex items-center gap-2 rounded-2xl px-4 py-2 font-mono text-sm font-black ${
                 remainingSec < 120

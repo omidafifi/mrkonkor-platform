@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Smartphone } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export default function AuthPage() {
   const router = useRouter();
@@ -99,12 +100,15 @@ export default function AuthPage() {
           <Link href="/">
             <BrandLogo />
           </Link>
-          <Link
-            href="/"
-            className="text-xs font-semibold text-ink-600 hover:text-ink-950"
-          >
-            بازگشت به صفحه اصلی
-          </Link>
+          <div className="flex items-center gap-3">
+            <ThemeToggle compact />
+            <Link
+              href="/"
+              className="text-xs font-semibold text-ink-600 hover:text-ink-950"
+            >
+              بازگشت به صفحه اصلی
+            </Link>
+          </div>
         </div>
 
         <div className="mx-auto my-12 w-full max-w-md">

@@ -29,7 +29,7 @@ export function NotebookBackdrop({
       <img
         src={src}
         alt=""
-        className={`h-full w-full object-cover object-center mix-blend-multiply ${opacityClass}`}
+        className={`h-full w-full object-cover object-center mix-blend-multiply dark:invert dark:mix-blend-screen dark:opacity-[0.07] ${opacityClass}`}
       />
     </div>
   );

@@ -119,3 +119,176 @@ details summary::-webkit-details-marker {
 ::-webkit-scrollbar-thumb:hover {
   background: #9e998a;
 }
+
+/* =========================================================
+   REFINED WARM-OBSIDIAN DARK MODE (Global Semantic Layer)
+   ========================================================= */
+html.dark body {
+  background-color: #0e1114;
+  color: #f3f5f7;
+}
+
+html.dark .bg-exam-grid {
+  background-color: #0e1114;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+/* Surfaces */
+html.dark .bg-paper-50,
+html.dark .bg-paper-50\/70,
+html.dark .bg-paper-50\/40,
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/80 {
+  background-color: #13171d !important;
+}
+
+html.dark .bg-paper-100,
+html.dark .bg-paper-100\/70,
+html.dark .bg-paper-100\/80,
+html.dark .bg-paper-100\/60,
+html.dark .bg-slate-100 {
+  background-color: #1c222b !important;
+}
+
+html.dark .bg-paper-200 {
+  background-color: #262f3b !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/92,
+html.dark .bg-white\/90 {
+  background-color: #161c23 !important;
+}
+
+/* Text inks */
+html.dark .text-ink-950,
+html.dark .text-slate-900 {
+  color: #f3f5f7 !important;
+}
+
+html.dark .text-ink-800,
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+  color: #d6dde6 !important;
+}
+
+html.dark .text-ink-600,
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: #9ba7b6 !important;
+}
+
+html.dark .text-ink-400,
+html.dark .text-slate-400 {
+  color: #778596 !important;
+}
+
+/* Hairline borders & dividers */
+html.dark .border-paper-200,
+html.dark .border-paper-200\/95,
+html.dark .border-slate-200,
+html.dark .border-slate-100,
+html.dark .divide-paper-200 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #27303c !important;
+}
+
+html.dark .border-paper-300,
+html.dark .border-slate-300 {
+  border-color: #344050 !important;
+}
+
+/* Luminous Persian Teal & Terracotta accents in Dark Mode */
+html.dark .bg-brand-50,
+html.dark .bg-brand-50\/40,
+html.dark .bg-brand-50\/50,
+html.dark .bg-brand-50\/60,
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/50,
+html.dark .bg-emerald-50\/60 {
+  background-color: rgba(15, 92, 82, 0.22) !important;
+}
+
+html.dark .border-brand-200,
+html.dark .border-brand-300,
+html.dark .border-emerald-200 {
+  border-color: rgba(66, 147, 133, 0.42) !important;
+}
+
+html.dark .text-brand-600,
+html.dark .text-brand-700,
+html.dark .text-brand-800,
+html.dark .text-brand-900,
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: #4ecbb9 !important;
+}
+
+html.dark .bg-terracotta-50,
+html.dark .bg-terracotta-50\/50,
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/60 {
+  background-color: rgba(200, 90, 43, 0.16) !important;
+}
+
+html.dark .text-terracotta-600,
+html.dark .text-terracotta-700,
+html.dark .text-amber-800 {
+  color: #f29a6f !important;
+}
+
+html.dark .bg-\[\#FDEFEF\],
+html.dark .bg-rose-50 {
+  background-color: rgba(184, 50, 50, 0.2) !important;
+}
+
+html.dark .text-\[\#B83232\],
+html.dark .text-\[\#7D1D1D\],
+html.dark .text-rose-700,
+html.dark .text-rose-900 {
+  color: #fca5a5 !important;
+}
+
+html.dark .bg-\[\#EDF7F1\] {
+  background-color: rgba(30, 122, 76, 0.22) !important;
+}
+
+html.dark .text-\[\#114B2D\],
+html.dark .text-\[\#1E7A4C\] {
+  color: #6ee7b7 !important;
+}
+
+/* Form inputs & native controls */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #13171d;
+  color: #f3f5f7;
+  border-color: #344050;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #6c7a8b;
+}
+
+/* KaTeX formulas crisp in dark mode */
+html.dark .katex {
+  color: #f3f5f7;
+}
+
+/* Dark scrollbar */
+html.dark ::-webkit-scrollbar-track {
+  background: #0e1114;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2f3a48;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #435266;
+}

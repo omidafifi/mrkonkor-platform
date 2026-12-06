@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { cn, roleLabel, toPersianDigits } from "@/lib/utils";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export interface ShellUser {
   id: string;
@@ -88,10 +89,11 @@ export function DashboardShell({
     <div className="min-h-screen bg-paper-50 lg:flex">
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-l border-paper-200 bg-white lg:flex">
-        <div className="flex h-16 items-center border-b border-paper-200 px-5">
+        <div className="flex h-16 items-center justify-between border-b border-paper-200 px-5">
           <Link href="/">
             <BrandLogo />
           </Link>
+          <ThemeToggle compact />
         </div>
 
         {/* Grounded User Summary Strip */}
@@ -182,12 +184,15 @@ export function DashboardShell({
         <Link href="/">
           <BrandLogo compact />
         </Link>
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="rounded-lg border border-paper-200 p-1.5 text-ink-800"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle compact />
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="rounded-lg border border-paper-200 p-1.5 text-ink-800"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

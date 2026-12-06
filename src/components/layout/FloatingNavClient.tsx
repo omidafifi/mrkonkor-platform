@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { User, Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface NavUser {
   fullName: string;
@@ -82,8 +83,9 @@ export function FloatingNavClient({ user }: { user: NavUser | null }) {
             })}
           </nav>
 
-          {/* Left Side: Glossy Pill Auth CTA + Mobile Trigger */}
+          {/* Left Side: Theme Toggle + Glossy Pill Auth CTA + Mobile Trigger */}
           <div className="flex items-center gap-2">
+            <ThemeToggle compact />
             {user ? (
               <Link
                 href={user.panelHref}
