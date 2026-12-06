@@ -10,7 +10,6 @@ import {
   Eye,
   Flag,
   Filter,
-  Sparkles,
   StickyNote,
 } from "lucide-react";
 import { MathText } from "@/components/math/MathText";
@@ -165,14 +164,14 @@ export function QuestionBankClient({
   return (
     <div className="space-y-6">
       {toast && (
-        <div className="fixed bottom-6 left-6 z-50 flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-xs font-bold text-white shadow-xl">
-          <Sparkles className="h-4 w-4 text-amber-400" />
+        <div className="fixed bottom-6 left-6 z-50 flex items-center gap-2 rounded-xl border border-ink-800 bg-ink-950 px-4 py-3 text-xs font-bold text-white shadow-lg">
+          <CheckCircle2 className="h-4 w-4 text-brand-300" />
           {toast}
         </div>
       )}
 
       {/* Filter Bar */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+      <div className="rounded-2xl border border-paper-200 bg-white p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
             <Filter className="h-4 w-4 text-brand-600" />
@@ -274,7 +273,7 @@ export function QuestionBankClient({
             return (
               <div
                 key={q.id}
-                className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+                className="rounded-2xl border border-paper-200 bg-white p-5 sm:p-6"
               >
                 {/* Meta Row */}
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">

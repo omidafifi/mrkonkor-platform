@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { BookOpenCheck, Sparkles, UserCheck, Menu } from "lucide-react";
+import { User, ArrowLeft } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { roleLabel } from "@/lib/utils";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export async function SiteHeader() {
   const user = await getCurrentUser();
@@ -14,48 +15,38 @@ export async function SiteHeader() {
       : "/dashboard";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-8">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white shadow-md shadow-brand-500/20 transition group-hover:scale-105">
-              <BookOpenCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="text-base font-extrabold tracking-tight text-slate-900">
-                آقای کنکور
-              </div>
-              <div className="text-[11px] font-medium text-slate-500">
-                بانک سوال و آزمون هوشمند
-              </div>
-            </div>
+    <header className="sticky top-0 z-40 border-b border-paper-200 bg-paper-50/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="flex items-center gap-9">
+          <Link href="/" className="transition hover:opacity-85">
+            <BrandLogo />
           </Link>
 
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <Link href="/#features" className="transition hover:text-brand-600">
-              امکانات سامانه
+          <nav className="hidden items-center gap-6 text-[13px] font-semibold text-ink-600 md:flex">
+            <Link href="/#how-it-works" className="transition hover:text-ink-950">
+              امکانات
             </Link>
-            <Link href="/pricing" className="transition hover:text-brand-600">
-              تعرفه و اشتراک
-            </Link>
-            <Link href="/teachers" className="transition hover:text-brand-600">
+            <Link href="/teachers" className="transition hover:text-ink-950">
               پنل دبیر و مشاور
             </Link>
-            <Link href="/blog" className="transition hover:text-brand-600">
-              وبلاگ و بودجه‌بندی
+            <Link href="/pricing" className="transition hover:text-ink-950">
+              تعرفه‌ها
+            </Link>
+            <Link href="/blog" className="transition hover:text-ink-950">
+              مجله و بودجه‌بندی
             </Link>
           </nav>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {user ? (
             <Link
               href={panelHref}
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-brand-700"
             >
-              <UserCheck className="h-4 w-4" />
-              <span>پنل {user.fullName}</span>
-              <span className="hidden rounded-md bg-white/20 px-1.5 py-0.5 text-[11px] sm:inline">
+              <User className="h-3.5 w-3.5" />
+              <span>{user.fullName}</span>
+              <span className="hidden rounded bg-white/15 px-1.5 py-0.5 text-[10px] sm:inline">
                 {roleLabel(user.role)}
               </span>
             </Link>
@@ -63,26 +54,19 @@ export async function SiteHeader() {
             <>
               <Link
                 href="/auth"
-                className="hidden rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:inline-flex"
+                className="rounded-lg px-3.5 py-2 text-xs font-bold text-ink-800 transition hover:bg-paper-100"
               >
-                ورود
+                ورود به حساب
               </Link>
               <Link
                 href="/auth"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-brand-600/20 transition hover:bg-brand-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-700"
               >
-                <Sparkles className="h-4 w-4" />
                 <span>تست رایگان ۲۴ ساعته</span>
+                <ArrowLeft className="h-3.5 w-3.5" />
               </Link>
             </>
           )}
-          <Link
-            href="/pricing"
-            aria-label="منو"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 md:hidden"
-          >
-            <Menu className="h-5 w-5" />
-          </Link>
         </div>
       </div>
     </header>

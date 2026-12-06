@@ -28,24 +28,24 @@ export function FinalExamsClient({ questions }: { questions: DescriptiveQuestion
   return (
     <div className="space-y-6">
       {/* Live Self-Evaluation Score Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-emerald-200 bg-gradient-to-l from-emerald-50 to-teal-50 p-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-brand-200 bg-brand-50/60 p-5 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white">
-            <Award className="h-6 w-6" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white">
+            <Award className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-sm font-extrabold text-slate-900">
+            <div className="text-sm font-extrabold text-ink-950">
               خودارزیابی تشریحی امتحان نهایی (با بارم‌بندی رسمی)
             </div>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-ink-600">
               پاسخ تشریحی خود را بنویسید، با کلید رسمی آموزش‌وپرورش مقایسه کنید و نمره خود را ثبت نمایید.
             </p>
           </div>
         </div>
-        <div className="rounded-2xl bg-white px-5 py-3 text-center shadow-sm">
-          <div className="text-[11px] font-semibold text-slate-500">نمره فعلی از ۲۰</div>
-          <div className="text-2xl font-black text-emerald-600">
-            {toPersianDigits(scaledOutOf20)} <span className="text-xs text-slate-400">/ ۲۰</span>
+        <div className="rounded-xl border border-paper-200 bg-white px-5 py-2.5 text-center">
+          <div className="text-[11px] font-semibold text-ink-600">نمره فعلی از ۲۰</div>
+          <div className="text-2xl font-black text-brand-700 tabular-nums-fa">
+            {toPersianDigits(scaledOutOf20)} <span className="text-xs text-ink-400">/ ۲۰</span>
           </div>
         </div>
       </div>
@@ -55,7 +55,7 @@ export function FinalExamsClient({ questions }: { questions: DescriptiveQuestion
         {questions.map((q, idx) => (
           <div
             key={q.id}
-            className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4"
+            className="rounded-2xl border border-paper-200 bg-white p-6 space-y-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div className="flex flex-wrap items-center gap-2 text-xs">

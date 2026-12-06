@@ -105,7 +105,7 @@ export function AdminCmsClient({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleCreateQuestion}
-          className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7 space-y-4"
+          className="rounded-2xl border border-paper-200 bg-white p-6 lg:col-span-7 space-y-4"
         >
           <div className="flex items-center gap-2 text-base font-extrabold text-slate-900">
             <PlusCircle className="h-5 w-5 text-brand-600" />
@@ -250,7 +250,7 @@ export function AdminCmsClient({
         </form>
 
         {/* Live KaTeX Preview */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-5 space-y-4">
+        <div className="rounded-2xl border border-paper-200 bg-white p-6 lg:col-span-5 space-y-4">
           <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
             <Eye className="h-4 w-4 text-brand-600" />
             پیش‌نمایش زنده رندر KaTeX
@@ -305,7 +305,7 @@ export function AdminCmsClient({
       </div>
 
       {/* Existing Questions Table */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="rounded-2xl border border-paper-200 bg-white p-6">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">
           لیست سوالات ثبت‌شده ({toPersianDigits(questions.length)})
         </h2>

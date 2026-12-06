@@ -3,16 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  BookOpenCheck,
-  Smartphone,
-  ShieldCheck,
-  Sparkles,
-  ArrowRight,
-  GraduationCap,
-  Users,
-  Shield,
-} from "lucide-react";
+import { ArrowRight, Check, Smartphone } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export default function AuthPage() {
   const router = useRouter();
@@ -100,36 +92,37 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-brand-50/40 to-indigo-50/40 p-4">
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg shadow-brand-600/25">
-              <BookOpenCheck className="h-6 w-6" />
-            </div>
-            <div className="text-right">
-              <div className="text-xl font-extrabold text-slate-900">آقای کنکور</div>
-              <div className="text-xs text-slate-500">ورود و شروع تست رایگان ۲۴ ساعته</div>
-            </div>
+    <div className="grid min-h-screen grid-cols-1 bg-paper-50 lg:grid-cols-12">
+      {/* Right Column: Clean Login Form */}
+      <div className="flex flex-col justify-between bg-white px-6 py-8 sm:px-12 lg:col-span-7 lg:px-16">
+        <div className="flex items-center justify-between">
+          <Link href="/">
+            <BrandLogo />
+          </Link>
+          <Link
+            href="/"
+            className="text-xs font-semibold text-ink-600 hover:text-ink-950"
+          >
+            بازگشت به صفحه اصلی
           </Link>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-8">
+        <div className="mx-auto my-12 w-full max-w-md">
           {step === "phone" ? (
             <form onSubmit={handleRequestOtp} className="space-y-5">
               <div>
-                <h1 className="text-lg font-bold text-slate-900">ورود یا ثبت‌نام سریع</h1>
-                <p className="mt-1 text-xs leading-6 text-slate-500">
-                  شماره موبایل خود را وارد کنید؛ برای کاربران جدید تست رایگان ۲۴ ساعته به‌صورت خودکار فعال می‌شود.
+                <h1 className="text-2xl font-black text-ink-950">ورود یا ساخت حساب کاربری</h1>
+                <p className="mt-2 text-xs leading-6 text-ink-600">
+                  شماره موبایل خود را وارد کنید. برای حساب‌های جدید، تست رایگان ۲۴ ساعته به‌صورت خودکار فعال می‌شود.
                 </p>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                <label className="mb-1.5 block text-xs font-bold text-ink-800">
                   شماره موبایل
                 </label>
                 <div className="relative">
-                  <Smartphone className="pointer-events-none absolute right-3.5 top-3 h-5 w-5 text-slate-400" />
+                  <Smartphone className="pointer-events-none absolute right-3.5 top-3 h-4 w-4 text-ink-400" />
                   <input
                     type="tel"
                     dir="ltr"
@@ -137,13 +130,13 @@ export default function AuthPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="09123456789"
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-4 pr-11 text-left text-sm font-medium text-slate-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20"
+                    className="w-full rounded-xl border border-paper-300 bg-paper-50 py-2.5 pl-4 pr-10 text-left text-sm font-semibold text-ink-950 outline-none transition focus:border-brand-600 focus:bg-white"
                   />
                 </div>
               </div>
 
               {error && (
-                <div className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+                <div className="rounded-xl border border-[#B83232]/20 bg-[#FDEFEF] px-3.5 py-2.5 text-xs font-semibold text-[#7D1D1D]">
                   {error}
                 </div>
               )}
@@ -151,10 +144,9 @@ export default function AuthPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 text-sm font-bold text-white shadow-md shadow-brand-600/20 transition hover:bg-brand-700 disabled:opacity-60"
+                className="w-full rounded-xl bg-brand-600 py-3 text-sm font-bold text-white transition hover:bg-brand-700 disabled:opacity-60"
               >
-                <Sparkles className="h-4 w-4" />
-                {loading ? "در حال ارسال کد..." : "دریافت کد تایید پیامکی"}
+                {loading ? "در حال ارسال کد..." : "ارسال کد تایید"}
               </button>
             </form>
           ) : (
@@ -162,52 +154,50 @@ export default function AuthPage() {
               <button
                 type="button"
                 onClick={() => setStep("phone")}
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-brand-600"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-ink-600 hover:text-brand-600"
               >
                 <ArrowRight className="h-3.5 w-3.5" />
-                ویرایش شماره ({phone})
+                تغییر شماره ({phone})
               </button>
 
+              <h1 className="text-xl font-black text-ink-950">کد تایید را وارد کنید</h1>
+
               {devOtp && (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
-                  <span className="font-bold">حالت دمو:</span> کد تایید شما{" "}
+                <div className="rounded-xl border border-brand-200 bg-brand-50 p-3 text-xs text-brand-900">
+                  کد تست دمو:{" "}
                   <span dir="ltr" className="rounded bg-white px-2 py-0.5 font-mono font-bold">
                     {devOtp}
-                  </span>{" "}
-                  است (به‌صورت خودکار پر شد).
+                  </span>
                 </div>
               )}
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                  کد تایید ۵ رقمی
-                </label>
                 <input
                   type="text"
                   dir="ltr"
                   required
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 text-center font-mono text-lg font-bold tracking-[0.4em] text-slate-900 outline-none focus:border-brand-500 focus:bg-white"
+                  className="w-full rounded-xl border border-paper-300 bg-paper-50 py-3 text-center font-mono text-lg font-bold tracking-[0.45em] text-ink-950 outline-none focus:border-brand-600 focus:bg-white"
                 />
               </div>
 
               {isNewUser && (
-                <div className="space-y-3 rounded-2xl bg-slate-50 p-4 border border-slate-200/70">
-                  <div className="text-xs font-bold text-slate-700">تکمیل پروفایل اولیه</div>
+                <div className="space-y-3 rounded-xl border border-paper-200 bg-paper-50 p-4">
+                  <div className="text-xs font-bold text-ink-800">مشخصات پایه</div>
                   <input
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="نام و نام خانوادگی"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none focus:border-brand-500"
+                    className="w-full rounded-lg border border-paper-300 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600"
                   />
                   <div className="grid grid-cols-3 gap-2">
                     <select
                       value={role}
                       onChange={(e) => setRole(e.target.value as "STUDENT" | "TEACHER" | "ADVISOR")}
-                      className="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium"
+                      className="rounded-lg border border-paper-300 bg-white px-2 py-2 text-xs"
                     >
                       <option value="STUDENT">دانش‌آموز</option>
                       <option value="TEACHER">دبیر</option>
@@ -216,7 +206,7 @@ export default function AuthPage() {
                     <select
                       value={majorSlug}
                       onChange={(e) => setMajorSlug(e.target.value)}
-                      className="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium"
+                      className="rounded-lg border border-paper-300 bg-white px-2 py-2 text-xs"
                     >
                       <option value="tajrobi">تجربی</option>
                       <option value="riyazi">ریاضی</option>
@@ -225,7 +215,7 @@ export default function AuthPage() {
                     <select
                       value={grade}
                       onChange={(e) => setGrade(Number(e.target.value))}
-                      className="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium"
+                      className="rounded-lg border border-paper-300 bg-white px-2 py-2 text-xs"
                     >
                       <option value={10}>دهم</option>
                       <option value={11}>یازدهم</option>
@@ -237,7 +227,7 @@ export default function AuthPage() {
               )}
 
               {error && (
-                <div className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+                <div className="rounded-xl border border-[#B83232]/20 bg-[#FDEFEF] px-3.5 py-2.5 text-xs font-semibold text-[#7D1D1D]">
                   {error}
                 </div>
               )}
@@ -245,49 +235,79 @@ export default function AuthPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 text-sm font-bold text-white shadow-md transition hover:bg-brand-700 disabled:opacity-60"
+                className="w-full rounded-xl bg-brand-600 py-3 text-sm font-bold text-white transition hover:bg-brand-700 disabled:opacity-60"
               >
-                <ShieldCheck className="h-4 w-4" />
-                {loading ? "در حال ورود..." : "تایید و ورود به سامانه"}
+                {loading ? "در حال بررسی..." : "تایید و ورود"}
               </button>
             </form>
           )}
 
-          {/* Instant Demo Role Switcher */}
-          <div className="mt-6 border-t border-slate-100 pt-5">
-            <div className="mb-3 text-center text-xs font-semibold text-slate-500">
-              ورود سریع با حساب‌های دمو (برای بررسی کامل پنل‌ها)
+          {/* Subtle Demo Account Switcher */}
+          <div className="mt-10 border-t border-paper-200 pt-6">
+            <div className="mb-3 text-[11px] font-bold text-ink-400">
+              ورود سریع برای بررسی پنل‌ها (حساب‌های نمونه):
             </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 disabled={loading}
                 onClick={() => quickDemoLogin("09120000001")}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs font-bold text-brand-700 transition hover:bg-brand-100"
+                className="rounded-lg border border-paper-300 bg-paper-50 px-3 py-2 text-xs font-bold text-ink-800 transition hover:border-brand-600 hover:bg-brand-50 hover:text-brand-700"
               >
-                <GraduationCap className="h-4 w-4" />
                 دانش‌آموز
               </button>
               <button
                 type="button"
                 disabled={loading}
                 onClick={() => quickDemoLogin("09120000002")}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
+                className="rounded-lg border border-paper-300 bg-paper-50 px-3 py-2 text-xs font-bold text-ink-800 transition hover:border-brand-600 hover:bg-brand-50 hover:text-brand-700"
               >
-                <Users className="h-4 w-4" />
                 دبیر / مشاور
               </button>
               <button
                 type="button"
                 disabled={loading}
                 onClick={() => quickDemoLogin("09120000003")}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-200"
+                className="rounded-lg border border-paper-300 bg-paper-50 px-3 py-2 text-xs font-bold text-ink-800 transition hover:border-brand-600 hover:bg-brand-50 hover:text-brand-700"
               >
-                <Shield className="h-4 w-4" />
                 ادمین CMS
               </button>
             </div>
           </div>
+        </div>
+
+        <div className="text-[11px] text-ink-400">
+          ورود به معنای پذیرش قوانین استفاده از سامانه آقای کنکور است.
+        </div>
+      </div>
+
+      {/* Left Column: Deep Teal Academic Editorial Panel */}
+      <div className="hidden flex-col justify-between bg-brand-700 p-12 text-white lg:col-span-5 lg:flex bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:28px_28px]">
+        <div className="text-xs font-bold text-brand-200">
+          سامانه جامع آمادگی کنکور ۱۴۰۵ و امتحانات نهایی
+        </div>
+
+        <div className="space-y-6">
+          <h2 className="text-2xl font-black leading-10">
+            هر تست را دقیق تحلیل کنید؛ نقاط ضعف خود را قبل از جلسه اصلی بشناسید.
+          </h2>
+          <ul className="space-y-3.5 text-xs leading-6 text-brand-100">
+            {[
+              "بانک تست تفکیک‌شده تا زیرمبحث با پاسخ تشریحی استاندارد",
+              "آزمون‌ساز زمان‌دار با نمره منفی کنکور و ردیابی سوالات شک‌دار",
+              "تمرین تشریحی امتحان نهایی همراه با ریزبارم رسمی",
+              "پنل مجزا برای دبیران و مشاوران جهت برگزاری آزمون کلاسی و PDF",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-terracotta-100" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="border-t border-white/15 pt-5 text-xs text-brand-200">
+          پشتیبانی همه‌روزه از ۹ تا ۲۱ — ۰۲۱-۹۱۰۹۰۰۰۰
         </div>
       </div>
     </div>

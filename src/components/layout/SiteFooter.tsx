@@ -1,45 +1,34 @@
 import Link from "next/link";
-import { BookOpenCheck, ShieldCheck, PhoneCall, Mail } from "lucide-react";
+import { Phone, Mail, ShieldCheck } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-          <div className="space-y-4 md:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white">
-                <BookOpenCheck className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="text-lg font-extrabold text-white">آقای کنکور</div>
-                <div className="text-xs text-slate-400">
-                  پلتفرم هوشمند بانک سوال، آزمون‌ساز و تمرین امتحان نهایی
-                </div>
-              </div>
-            </div>
-            <p className="max-w-md text-sm leading-7 text-slate-400">
-              طراحی‌شده با همکاری رتبه‌های برتر و فارغ‌تحصیلان دانشگاه صنعتی شریف؛ مرجع جامع تست‌زنی هوشمند، کارنامه تحلیلی، تمرین تشریحی امتحان نهایی و ابزار تخصصی دبیران، مشاوران و مدارس سراسر کشور.
+    <footer className="border-t border-paper-200 bg-ink-950 text-paper-200">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="space-y-4 md:col-span-5">
+            <BrandLogo inverted />
+            <p className="max-w-sm text-[13px] leading-7 text-paper-300/80">
+              سامانه تخصصی بانک سوال، آزمون‌ساز استاندارد، کارنامه تحلیلی و تمرین تشریحی امتحان نهایی برای دانش‌آموزان دهم تا دوازدهم و دبیران و مشاوران کشور.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1 text-xs text-slate-400">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 ring-1 ring-slate-800">
-                <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                درگاه پرداخت امن زرین‌پال
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 ring-1 ring-slate-800">
-                <PhoneCall className="h-4 w-4 text-brand-400" />
-                پشتیبانی: ۰۲۱-۹۱۰۹۰۰۰۰
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 ring-1 ring-slate-800">
-                <Mail className="h-4 w-4 text-indigo-400" />
-                support@mrkonkor.ir
-              </span>
+            <div className="flex flex-col gap-2 pt-1 text-xs text-paper-300/80">
+              <div className="inline-flex items-center gap-2">
+                <Phone className="h-3.5 w-3.5 text-brand-300" />
+                <span>پشتیبانی همه‌روزه ۹ تا ۲۱: ۰۲۱-۹۱۰۹۰۰۰۰</span>
+              </div>
+              <div className="inline-flex items-center gap-2">
+                <Mail className="h-3.5 w-3.5 text-brand-300" />
+                <span dir="ltr">support@mrkonkor.ir</span>
+              </div>
             </div>
           </div>
 
-          <div>
-            <h3 className="mb-4 text-sm font-bold text-white">دسترسی سریع</h3>
-            <ul className="space-y-2.5 text-sm">
+          <div className="md:col-span-2">
+            <h3 className="mb-3.5 text-xs font-extrabold tracking-wide text-white">
+              بخش دانش‌آموزان
+            </h3>
+            <ul className="space-y-2.5 text-xs text-paper-300/80">
               <li>
                 <Link href="/dashboard/question-bank" className="hover:text-white">
                   بانک سوال و تست
@@ -52,7 +41,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/dashboard/smart-exam" className="hover:text-white">
-                  آزمون هوشمند تطبیقی
+                  آزمون هوشمند جبرانی
                 </Link>
               </li>
               <li>
@@ -63,36 +52,51 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="mb-4 text-sm font-bold text-white">سامانه و پشتیبانی</h3>
-            <ul className="space-y-2.5 text-sm">
+          <div className="md:col-span-2">
+            <h3 className="mb-3.5 text-xs font-extrabold tracking-wide text-white">
+              دبیران و مدارس
+            </h3>
+            <ul className="space-y-2.5 text-xs text-paper-300/80">
               <li>
                 <Link href="/teachers" className="hover:text-white">
-                  پنل دبیر، مشاور و مدرسه
+                  معرفی پنل دبیر
+                </Link>
+              </li>
+              <li>
+                <Link href="/panel" className="hover:text-white">
+                  ورود به پنل کلاس‌ها
                 </Link>
               </li>
               <li>
                 <Link href="/pricing" className="hover:text-white">
-                  تعرفه اشتراک‌ها
+                  تعرفه سازمانی
                 </Link>
               </li>
               <li>
                 <Link href="/blog" className="hover:text-white">
-                  وبلاگ و بودجه‌بندی آزمون‌ها
-                </Link>
-              </li>
-              <li>
-                <Link href="/auth" className="hover:text-white">
-                  ورود / تست رایگان ۲۴ ساعته
+                  بودجه‌بندی آزمون‌ها
                 </Link>
               </li>
             </ul>
           </div>
+
+          <div className="md:col-span-3">
+            <h3 className="mb-3.5 text-xs font-extrabold tracking-wide text-white">
+              اطمینان و پرداخت
+            </h3>
+            <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs leading-6 text-paper-300/85">
+              <div className="mb-2 flex items-center gap-1.5 font-bold text-white">
+                <ShieldCheck className="h-4 w-4 text-brand-300" />
+                تست رایگان قبل از خرید
+              </div>
+              تمامی کاربران جدید ۲۴ ساعت کامل بدون نیاز به کارت بانکی به سامانه دسترسی دارند.
+            </div>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
-          <p>© ۱۴۰۵ پلتفرم آموزشی آقای کنکور — تمامی حقوق محفوظ است.</p>
-          <p>نسخه دمو کامل (بانک سوال + آزمون هوشمند + پنل دبیر + ادمین)</p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-paper-300/60 sm:flex-row">
+          <p>© ۱۴۰۵ آقای کنکور — تمامی حقوق محفوظ است.</p>
+          <p>توسعه‌یافته برای کنکور سراسری و امتحانات نهایی</p>
         </div>
       </div>
     </footer>

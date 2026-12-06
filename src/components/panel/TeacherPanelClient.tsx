@@ -215,17 +215,17 @@ export function TeacherPanelClient({ classrooms }: { classrooms: ClassroomView[]
       {activeClass && (
         <>
           {/* Classroom Header Info */}
-          <div className="rounded-3xl bg-gradient-to-l from-indigo-900 to-slate-900 p-6 text-white shadow-lg">
+          <div className="rounded-2xl border border-ink-950 bg-ink-950 p-6 text-white">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <div className="text-xs font-semibold text-indigo-200">
+                <div className="text-xs font-semibold text-brand-300">
                   {activeClass.majorName} • پایه {toPersianDigits(activeClass.grade)}
                 </div>
                 <h2 className="mt-1 text-xl font-black">{activeClass.title}</h2>
-                <p className="mt-1 text-xs text-slate-300">{activeClass.description}</p>
+                <p className="mt-1 text-xs text-paper-300/80">{activeClass.description}</p>
               </div>
-              <div className="rounded-2xl bg-white/10 px-5 py-3 text-center backdrop-blur">
-                <div className="text-[11px] text-indigo-200">کد دعوت دانش‌آموزان</div>
+              <div className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-center">
+                <div className="text-[11px] text-paper-300">کد دعوت دانش‌آموزان</div>
                 <div dir="ltr" className="mt-0.5 font-mono text-lg font-black tracking-wider">
                   {activeClass.code}
                 </div>
@@ -271,7 +271,7 @@ export function TeacherPanelClient({ classrooms }: { classrooms: ClassroomView[]
                         type="button"
                         disabled={loading}
                         onClick={() => assignWeakTopicExam(m.studentId, m.fullName)}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-violet-100 px-3 py-2 text-xs font-bold text-violet-800 hover:bg-violet-200"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-terracotta-500/30 bg-terracotta-50 px-3 py-2 text-xs font-bold text-terracotta-700 hover:bg-terracotta-100"
                       >
                         <Target className="h-3.5 w-3.5" />
                         آزمون از مباحث ضعیف
@@ -388,7 +388,7 @@ export function TeacherPanelClient({ classrooms }: { classrooms: ClassroomView[]
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-indigo-600 py-2.5 text-xs font-extrabold text-white hover:bg-indigo-700 disabled:opacity-60"
+                className="w-full rounded-xl bg-brand-600 py-2.5 text-xs font-extrabold text-white hover:bg-brand-700 disabled:opacity-60"
               >
                 انتشار آزمون برای کل کلاس
               </button>

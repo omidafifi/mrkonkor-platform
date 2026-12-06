@@ -1,23 +1,10 @@
 import Link from "next/link";
-import {
-  Sparkles,
-  Database,
-  BrainCircuit,
-  BarChart3,
-  FileText,
-  Users,
-  CheckCircle2,
-  ArrowLeft,
-  Clock,
-  ShieldCheck,
-  Award,
-  SlidersHorizontal,
-} from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, Clock, FileText } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { HeroInteractiveQuestion } from "@/components/home/HeroInteractiveQuestion";
 import { prisma } from "@/lib/db";
 import { formatToman, toPersianDigits } from "@/lib/utils";
-import { MathText } from "@/components/math/MathText";
 
 export const dynamic = "force-dynamic";
 
@@ -37,334 +24,421 @@ export default async function HomePage() {
       }),
       prisma.blogPost.findMany({
         orderBy: { publishedAt: "desc" },
-        take: 3,
+        take: 4,
       }),
     ]);
 
-  const sampleOptions: string[] = sampleQuestion
-    ? JSON.parse(sampleQuestion.optionsJson || "[]")
-    : [];
+  const heroQuestion = sampleQuestion
+    ? {
+        id: sampleQuestion.id,
+        subjectName: sampleQuestion.topic.subject.name,
+        topicTitle: sampleQuestion.topic.title,
+        sourceLabel: sampleQuestion.sourceLabel,
+        bodyMarkdown: sampleQuestion.bodyMarkdown,
+        options: JSON.parse(sampleQuestion.optionsJson || "[]") as string[],
+        correctOption: sampleQuestion.correctOption,
+        solutionMarkdown: sampleQuestion.solutionMarkdown,
+        avgTimeSec: sampleQuestion.avgTimeSec,
+      }
+    : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-paper-50 text-ink-950">
       <SiteHeader />
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-brand-50/40 to-slate-50 pt-12 pb-20 lg:pt-20 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-xs font-bold text-brand-700">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>پلتفرم هوشمند کنکور ۱۴۰۵ و امتحانات نهایی — با مدیریت فارغ‌تحصیلان شریف</span>
+      {/* HERO: Paper-grid editorial layout with REAL interactive Konkoor question */}
+      <section className="bg-exam-grid border-b border-paper-200 py-14 lg:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+            {/* Right editorial copy */}
+            <div className="space-y-6 lg:col-span-6 lg:pt-3">
+              <div className="inline-flex items-center gap-2 border-r-2 border-terracotta-500 pr-3 text-xs font-bold text-ink-600">
+                <span>پایه‌های دهم، یازدهم و دوازدهم</span>
+                <span className="text-paper-300">•</span>
+                <span>تجربی، ریاضی و انسانی</span>
               </div>
 
-              <h1 className="text-3xl font-black leading-[1.4] tracking-tight text-slate-900 sm:text-5xl">
-                بانک سوال هوشمند،{" "}
-                <span className="bg-gradient-to-l from-brand-600 to-indigo-600 bg-clip-text text-transparent">
-                  آزمون‌ساز شخصی
-                </span>{" "}
-                و کارنامه تحلیلی دقیق
+              <h1 className="text-3xl font-black leading-[1.35] tracking-tight text-ink-950 sm:text-[42px]">
+                تست‌زنی به سبک{" "}
+                <span className="relative inline-block text-brand-600">
+                  دفترچه واقعی کنکور
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-0 -bottom-1 h-[3px] w-full bg-terracotta-500/70"
+                  />
+                </span>
+                ؛ با کارنامه و آزمون‌ساز دقیق
               </h1>
 
-              <p className="max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-                همه سوالات کنکور سراسری، تست‌های تألیفی و تمرین‌های تشریحی امتحان نهایی پایه‌های{" "}
-                <strong className="text-slate-900">دهم، یازدهم و دوازدهم</strong> در یک سامانه هوشمند. مباحث ضعیف خود را دقیق بشناسید، آزمون زمان‌دار بسازید و تراز خود را هدفمند بالا ببرید.
+              <p className="max-w-xl text-[15px] leading-8 text-ink-600">
+                به‌جای غرق شدن در کتاب‌های تست پراکنده، مباحث دقیق هر فصل را انتخاب کنید،
+                آزمون زمان‌دار با نمره منفی بسازید، سوالات شک‌دار را علامت بزنید و
+                برای امتحان نهایی با ریزبارم رسمی تمرین کنید.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/auth"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-700"
                 >
-                  <Sparkles className="h-4 w-4" />
                   شروع تست رایگان ۲۴ ساعته
+                  <ArrowLeft className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/teachers"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 transition hover:bg-slate-50"
+                  className="inline-flex items-center gap-2 rounded-xl border border-paper-300 bg-white px-5 py-3.5 text-sm font-bold text-ink-800 transition hover:border-ink-800"
                 >
-                  <Users className="h-4 w-4 text-indigo-600" />
-                  پنل دبیر، مشاور و مدرسه
+                  ورود دبیران و مشاوران
                 </Link>
               </div>
 
-              {/* Trust Stats */}
-              <div className="grid grid-cols-3 gap-4 pt-6 sm:max-w-lg">
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm">
-                  <div className="text-xl font-black text-brand-600">
+              {/* Clean ruled metric bar (NOT floating AI boxes) */}
+              <div className="grid grid-cols-3 divide-x divide-x-reverse divide-paper-200 border-t border-paper-200 pt-6">
+                <div className="pl-4">
+                  <div className="text-xl font-black text-ink-950 tabular-nums-fa">
                     +{toPersianDigits(questionCount)}
                   </div>
-                  <div className="mt-0.5 text-xs font-medium text-slate-500">
-                    سوال نمونه فعال با پاسخ تشریحی
+                  <div className="mt-0.5 text-[11px] font-medium text-ink-600">
+                    سوال کنکور و نهایی با پاسخ تشریحی
                   </div>
                 </div>
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm">
-                  <div className="text-xl font-black text-indigo-600">
-                    {toPersianDigits(topicCount)}
+                <div className="px-4">
+                  <div className="text-xl font-black text-ink-950 tabular-nums-fa">
+                    {toPersianDigits(topicCount)} مبحث
                   </div>
-                  <div className="mt-0.5 text-xs font-medium text-slate-500">
-                    مبحث درختی طبقه‌بندی‌شده
+                  <div className="mt-0.5 text-[11px] font-medium text-ink-600">
+                    فصل‌بندی درختی و استاندارد
                   </div>
                 </div>
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm">
-                  <div className="text-xl font-black text-emerald-600">۲۴ ساعته</div>
-                  <div className="mt-0.5 text-xs font-medium text-slate-500">
-                    فرصت تست رایگان سامانه
+                <div className="pr-4">
+                  <div className="text-xl font-black text-brand-600 tabular-nums-fa">
+                    ۲۴ ساعت
+                  </div>
+                  <div className="mt-0.5 text-[11px] font-medium text-ink-600">
+                    آزمایش کامل بدون کارت بانکی
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Interactive Question Preview Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl shadow-slate-200/70">
-                <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                    <span className="text-xs font-bold text-slate-700">
-                      پیش‌نمایش زنده رندر فرمول در بانک سوال
-                    </span>
-                  </div>
-                  {sampleQuestion && (
-                    <span className="rounded-lg bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-700">
-                      {sampleQuestion.sourceLabel}
-                    </span>
-                  )}
-                </div>
-
-                {sampleQuestion && (
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap gap-2 text-[11px]">
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
-                        {sampleQuestion.topic.subject.name}
-                      </span>
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600">
-                        {sampleQuestion.topic.title}
-                      </span>
-                    </div>
-
-                    <MathText text={sampleQuestion.bodyMarkdown} className="text-sm font-medium" />
-
-                    <div className="grid grid-cols-2 gap-2.5">
-                      {sampleOptions.map((opt, idx) => (
-                        <div
-                          key={idx}
-                          className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium ${
-                            idx === sampleQuestion.correctOption
-                              ? "border-emerald-300 bg-emerald-50/70 text-emerald-900"
-                              : "border-slate-200 bg-slate-50 text-slate-700"
-                          }`}
-                        >
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-bold shadow-sm">
-                            {toPersianDigits(idx + 1)}
-                          </span>
-                          <MathText text={opt} className="text-xs leading-6" />
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="rounded-2xl bg-slate-900 p-3.5 text-xs text-slate-100">
-                      <div className="mb-1 flex items-center justify-between text-emerald-400 font-bold">
-                        <span>تحلیل هوشمند کارنامه</span>
-                        <span>تراز تخمینی: ۶,۸۴۰</span>
-                      </div>
-                      <p className="text-slate-300 leading-6">
-                        در سامانه پس از هر تست، پاسخ‌نامه تشریحی کامل، زمان استاندارد سوال و درصد تسلط مبحثی شما ثبت می‌شود.
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
+            {/* Left interactive real question sheet */}
+            <div className="lg:col-span-6">
+              {heroQuestion && <HeroInteractiveQuestion question={heroQuestion} />}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Core Features Grid */}
-      <section id="features" className="py-20 bg-white border-y border-slate-200/70">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-black text-slate-900 sm:text-3xl">
-              هر آنچه برای موفقیت در کنکور و امتحان نهایی نیاز دارید
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600">
-              طراحی‌شده دقیقاً برای نیاز دانش‌آموزان، دبیران و مشاوران ایرانی؛ از تست آموزشی تا آزمون‌های هماهنگ کلاسی.
+      {/* EDITORIAL ASYMMETRIC SHOWCASE (4 Tactile Modules, Zero Generic Icon Boxes) */}
+      <section id="how-it-works" className="py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-12 flex flex-col justify-between gap-4 border-b border-paper-200 pb-6 md:flex-row md:items-end">
+            <div>
+              <div className="text-xs font-bold text-terracotta-600">ساختار سامانه</div>
+              <h2 className="mt-1.5 text-2xl font-black text-ink-950 sm:text-3xl">
+                چهار ابزار واقعی که هر داوطلب جدی روزانه استفاده می‌کند
+              </h2>
+            </div>
+            <p className="max-w-md text-xs leading-6 text-ink-600">
+              بدون شلوغی اضافه و گزینه‌های تزئینی؛ هر صفحه دقیقاً برای بالا بردن سرعت تست‌زنی و کاهش غلط‌های بی‌دقت طراحی شده است.
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                icon: Database,
-                color: "bg-brand-50 text-brand-600",
-                title: "بانک سوال درختی با پاسخ تشریحی",
-                desc: "دسترسی به سوالات کنکور سراسری و تألیفی به تفکیک پایه، درس، فصل، مبحث، سطح دشواری و سال؛ همراه با یادداشت شخصی و نشان‌دار کردن.",
-              },
-              {
-                icon: SlidersHorizontal,
-                color: "bg-indigo-50 text-indigo-600",
-                title: "آزمون‌ساز شخصی‌سازی‌شده",
-                desc: "در کمتر از ۳۰ ثانیه از مباحث دلخواه خود آزمون زمان‌دار با نمره منفی کنکور و دفترچه‌بندی بسازید و مثل جلسه اصلی تمرین کنید.",
-              },
-              {
-                icon: BrainCircuit,
-                color: "bg-violet-50 text-violet-600",
-                title: "آزمون هوشمند (تطبیقی و جبرانی)",
-                desc: "موتور هوشمند سطح سختی سوالات را با پاسخ شما تنظیم می‌کند و از مباحثی که درصد پایین‌تری دارید آزمون جبرانی خودکار می‌سازد.",
-              },
-              {
-                icon: FileText,
-                color: "bg-emerald-50 text-emerald-600",
-                title: "تمرین تشریحی امتحان نهایی",
-                desc: "بانک سوالات تشریحی امتحان نهایی با بارم‌بندی رسمی و امکان خودارزیابی گام‌به‌گام برای کسب نمره ۲۰ و حداکثر تراز معدل.",
-              },
-              {
-                icon: BarChart3,
-                color: "bg-amber-50 text-amber-600",
-                title: "کارنامه تحلیلی، زمان‌سنجی و شک‌دارها",
-                desc: "نمایش درصد درس‌به‌درس، تراز، میانگین زمان هر سوال، تحلیل سوالات شک‌دار و نقشه نقاط ضعف و قوت در طول زمان.",
-              },
-              {
-                icon: Users,
-                color: "bg-rose-50 text-rose-600",
-                title: "پنل اختصاصی دبیر، مشاور و مدرسه",
-                desc: "کلاس‌بندی دانش‌آموزان، ساخت آزمون از نقاط ضعف هر نفر، آپلود دفترچه PDF با کلید، برنامه راهبردی و کارنامه تجمیعی با رتبه و تراز.",
-              },
-            ].map((f) => {
-              const Icon = f.icon;
-              return (
-                <div
-                  key={f.title}
-                  className="rounded-3xl border border-slate-200/80 bg-slate-50/50 p-6 transition hover:border-brand-200 hover:bg-white hover:shadow-lg hover:shadow-slate-200/50"
-                >
-                  <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl ${f.color}`}>
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-600">{f.desc}</p>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Module 1: Wide — Tree Question Bank */}
+            <div className="flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-6 lg:col-span-7">
+              <div>
+                <div className="text-[11px] font-bold text-brand-600">۰۱ / بانک سوال</div>
+                <h3 className="mt-1 text-lg font-extrabold text-ink-950">
+                  فیلتر دقیق تا سطح زیرمبحث، سال کنکور و درجه سختی
+                </h3>
+                <p className="mt-2 text-xs leading-7 text-ink-600">
+                  تست‌های نشان‌دار، غلط‌های قبلی و یادداشت‌های شخصی هر سوال در پرونده شما ذخیره می‌شود تا شب آزمون دقیقاً همان‌ها را مرور کنید.
+                </p>
+              </div>
+
+              {/* Tactile curriculum tree specimen */}
+              <div className="mt-6 rounded-xl border border-paper-200 bg-paper-50 p-4 text-xs">
+                <div className="flex items-center justify-between border-b border-paper-200 pb-2.5 font-bold text-ink-950">
+                  <span>زیست‌شناسی ۳ — پایه دوازدهم</span>
+                  <span className="text-[11px] text-brand-600">ضریب ۱۲</span>
                 </div>
-              );
-            })}
+                <div className="mt-3 space-y-2 pr-3 border-r border-paper-300">
+                  <div className="flex items-center justify-between rounded-lg bg-white px-3 py-2 border border-paper-200">
+                    <span className="font-semibold text-ink-800">فصل ۱: ساختار DNA و همانندسازی</span>
+                    <span className="rounded bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700">
+                      تسلط ۸۴٪
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-lg bg-white px-3 py-2 border border-paper-200">
+                    <span className="font-semibold text-ink-800">فصل ۲: رونویسی و ترجمه</span>
+                    <span className="rounded bg-terracotta-50 px-2 py-0.5 text-[10px] font-bold text-terracotta-600">
+                      نیازمند تمرین ۳۸٪
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Module 2: Narrow — Authentic Scantron Answer Sheet */}
+            <div className="flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-6 lg:col-span-5">
+              <div>
+                <div className="text-[11px] font-bold text-brand-600">۰۲ / آزمون‌ساز زمان‌دار</div>
+                <h3 className="mt-1 text-lg font-extrabold text-ink-950">
+                  پاسخ‌برگ واقعی و ردیابی سوالات شک‌دار
+                </h3>
+                <p className="mt-2 text-xs leading-7 text-ink-600">
+                  با تایمر همگام با سرور و علامت‌گذاری «شک‌دار»، دقیقاً می‌بینید چند درصد غلط‌های شما از حدس زدن بین دو گزینه است.
+                </p>
+              </div>
+
+              {/* Mini Scantron Sheet */}
+              <div className="mt-6 rounded-xl border border-paper-200 bg-paper-50 p-4">
+                <div className="mb-2.5 flex items-center justify-between text-[11px] font-bold text-ink-600">
+                  <span>پاسخ‌برگ دفترچه اختصاصی</span>
+                  <span dir="ltr" className="font-mono text-ink-950">
+                    ۱۴:۲۸
+                  </span>
+                </div>
+                <div className="space-y-2">
+                  {[
+                    { num: "۱", filled: 1, doubtful: false },
+                    { num: "۲", filled: 3, doubtful: true },
+                    { num: "۳", filled: 0, doubtful: false },
+                  ].map((row) => (
+                    <div
+                      key={row.num}
+                      className="flex items-center justify-between rounded-lg bg-white px-3 py-1.5 border border-paper-200 text-xs"
+                    >
+                      <span className="font-bold text-ink-800 tabular-nums-fa">
+                        سوال {row.num}
+                        {row.doubtful && (
+                          <span className="mr-1.5 rounded bg-terracotta-50 px-1.5 py-0.5 text-[10px] text-terracotta-600">
+                            شک‌دار
+                          </span>
+                        )}
+                      </span>
+                      <div className="flex gap-1.5">
+                        {[0, 1, 2, 3].map((b) => (
+                          <span
+                            key={b}
+                            className={`flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-bold ${
+                              b === row.filled
+                                ? row.doubtful
+                                  ? "border-terracotta-500 bg-terracotta-500 text-white"
+                                  : "border-brand-600 bg-brand-600 text-white"
+                                : "border-paper-300 text-ink-400"
+                            }`}
+                          >
+                            {toPersianDigits(b + 1)}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Module 3: Narrow — Final Exam Rubric */}
+            <div className="flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-6 lg:col-span-5">
+              <div>
+                <div className="text-[11px] font-bold text-brand-600">۰۳ / امتحان نهایی</div>
+                <h3 className="mt-1 text-lg font-extrabold text-ink-950">
+                  تمرین تشریحی با ریزبارم رسمی آموزش‌وپرورش
+                </h3>
+                <p className="mt-2 text-xs leading-7 text-ink-600">
+                  پاسخ تشریحی خود را بنویسید، با کلید رسمی مقایسه کنید و نمره دقیق از ۲۰ را بر اساس بارم هر بند ثبت کنید.
+                </p>
+              </div>
+
+              <div className="mt-6 rounded-xl border border-paper-200 bg-paper-50 p-4 text-xs space-y-2.5">
+                <div className="flex items-center justify-between font-bold text-ink-950">
+                  <span className="inline-flex items-center gap-1.5">
+                    <FileText className="h-3.5 w-3.5 text-brand-600" />
+                    نهایی خرداد ۱۴۰۳ — شیمی ۳
+                  </span>
+                  <span className="rounded bg-white px-2 py-0.5 border border-paper-200 text-terracotta-600">
+                    بارم ۲ نمره
+                  </span>
+                </div>
+                <p className="text-[11px] leading-6 text-ink-600">
+                  نیم‌واکنش آندی (۰.۵) • نیم‌واکنش کاتدی (۰.۵) • جهت الکترون در مدار بیرونی (۰.۵) • جهت کاتیون‌ها (۰.۵)
+                </p>
+              </div>
+            </div>
+
+            {/* Module 4: Wide — Real Report Table */}
+            <div className="flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-6 lg:col-span-7">
+              <div>
+                <div className="text-[11px] font-bold text-brand-600">۰۴ / کارنامه و آزمون هوشمند</div>
+                <h3 className="mt-1 text-lg font-extrabold text-ink-950">
+                  کارنامه درس‌به‌درس، تراز واقعی و ساخت خودکار آزمون جبرانی
+                </h3>
+                <p className="mt-2 text-xs leading-7 text-ink-600">
+                  سیستم به‌محض پایان آزمون، درصد با نمره منفی، میانگین زمان هر تست و مباحثی را که باید دوباره کار کنید استخراج می‌کند.
+                </p>
+              </div>
+
+              <div className="mt-6 overflow-hidden rounded-xl border border-paper-200">
+                <table className="w-full text-right text-xs">
+                  <thead className="bg-paper-100 text-[11px] text-ink-600">
+                    <tr>
+                      <th className="px-3.5 py-2 font-bold">درس</th>
+                      <th className="px-3.5 py-2 font-bold">درست / غلط</th>
+                      <th className="px-3.5 py-2 font-bold">میانگین زمان</th>
+                      <th className="px-3.5 py-2 font-bold">درصد</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-paper-200 bg-white tabular-nums-fa">
+                    <tr>
+                      <td className="px-3.5 py-2.5 font-bold text-ink-950">زیست‌شناسی ۳</td>
+                      <td className="px-3.5 py-2.5 text-ink-600">۸ / ۱</td>
+                      <td className="px-3.5 py-2.5 text-ink-600">۵۲ ثانیه</td>
+                      <td className="px-3.5 py-2.5 font-black text-[#1E7A4C]">۷۶.۷٪</td>
+                    </tr>
+                    <tr>
+                      <td className="px-3.5 py-2.5 font-bold text-ink-950">شیمی ۳</td>
+                      <td className="px-3.5 py-2.5 text-ink-600">۵ / ۳</td>
+                      <td className="px-3.5 py-2.5 text-ink-600">۷۸ ثانیه</td>
+                      <td className="px-3.5 py-2.5 font-black text-terracotta-600">۴۰.۰٪</td>
+                    </tr>
+                    <tr>
+                      <td className="px-3.5 py-2.5 font-bold text-ink-950">فیزیک ۳</td>
+                      <td className="px-3.5 py-2.5 text-ink-600">۷ / ۱</td>
+                      <td className="px-3.5 py-2.5 text-ink-600">۶۴ ثانیه</td>
+                      <td className="px-3.5 py-2.5 font-black text-brand-600">۶۶.۷٪</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Teacher / Advisor Banner */}
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-3xl bg-gradient-to-l from-slate-900 via-brand-950 to-indigo-950 p-8 text-white shadow-2xl sm:p-12">
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-8">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-brand-200">
-                  <Award className="h-3.5 w-3.5" />
-                  ویژه دبیران، مشاوران تحصیلی و مدارس
-                </span>
-                <h2 className="text-2xl font-black sm:text-3xl">
-                  آزمون هماهنگ برگزار کنید، پیشرفت تک‌تک دانش‌آموزان را رصد کنید
-                </h2>
-                <p className="text-sm leading-7 text-slate-300">
-                  از طراحی آزمون با بانک سوال یا آپلود فایل PDF دفترچه تا ساخت آزمون اختصاصی از مباحث ضعیف دانش‌آموز، تعریف برنامه راهبردی و صدور خودکار کارنامه رتبه‌بندی و تراز کلاسی.
-                </p>
-                <div className="flex flex-wrap gap-4 pt-2 text-xs text-slate-200">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                    آزمون با دفترچه PDF و کلید
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                    محاسبه خودکار تراز و رتبه کلاسی
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                    برنامه راهبردی اختصاصی
-                  </span>
-                </div>
+      {/* DARK EDITORIAL SECTION FOR TEACHERS & SCHOOLS (No Purple Gradient!) */}
+      <section className="bg-exam-grid-dark border-y border-white/10 py-20 text-white">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-5 lg:col-span-7">
+              <div className="inline-block border-r-2 border-terracotta-500 pr-3 text-xs font-bold text-paper-300">
+                پنل دبیران، مشاوران تحصیلی و مدارس
               </div>
-              <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
+              <h2 className="text-2xl font-black leading-snug sm:text-3xl">
+                کلاس خود را بسازید، دفترچه PDF آپلود کنید و کارنامه رتبه‌بندی تحویل بگیرید
+              </h2>
+              <p className="text-sm leading-8 text-paper-300/80">
+                به‌جای تصحیح دستی و فایل‌های اکسل پراکنده، برای هر کلاس کد عضویت بگیرید، برنامه راهبردی تعریف کنید و با یک کلیک برای مباحث ضعیف هر دانش‌آموز آزمون اختصاصی بفرستید.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/teachers"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-slate-900 shadow-lg transition hover:bg-brand-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-ink-950 transition hover:bg-paper-100"
                 >
-                  مشاهده امکانات پنل دبیر
+                  جزئیات پنل دبیر و مدرسه
                   <ArrowLeft className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/auth"
-                  className="text-xs font-semibold text-brand-200 underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-xs font-bold text-white transition hover:bg-white/10"
                 >
-                  یا ورود سریع با حساب دمو دبیر
+                  تست مستقیم با حساب دمو دبیر
                 </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-6">
+                <div className="mb-4 text-xs font-bold text-brand-300">
+                  امکانات فعال در پنل سازمانی
+                </div>
+                <ul className="divide-y divide-white/10 text-xs">
+                  {[
+                    "آپلود دفترچه سوال PDF + کلید و برگزاری آزمون آنلاین",
+                    "محاسبه خودکار تراز واقعی (میانگین و انحراف معیار کلاس)",
+                    "ارسال آزمون جبرانی خودکار از مباحث ضعیف هر دانش‌آموز",
+                    "تعریف برنامه راهبردی هفتگی و پیگیری فعالیت دانش‌آموزان",
+                  ].map((line) => (
+                    <li key={line} className="flex items-start gap-2.5 py-3 text-paper-200">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Pricing Teaser */}
-      <section className="py-16 bg-white border-y border-slate-200/70">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      {/* PRICING SECTION: Clean Crisp Bordered Cards */}
+      <section className="py-20 bg-white border-b border-paper-200">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-2xl font-black text-slate-900">تعرفه‌های اشتراک دانش‌آموزی</h2>
-              <p className="mt-2 text-sm text-slate-600">
-                ابتدا ۲۴ ساعت رایگان امتحان کنید، سپس با کد تخفیف <code className="rounded bg-brand-50 px-1.5 py-0.5 font-mono text-xs font-bold text-brand-700">KONKOOR20</code> اشتراک خود را فعال کنید.
-              </p>
+              <div className="text-xs font-bold text-terracotta-600">تعرفه‌های شفاف</div>
+              <h2 className="mt-1 text-2xl font-black text-ink-950">اشتراک‌های دانش‌آموزی</h2>
             </div>
             <Link
               href="/pricing"
-              className="inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:text-brand-700"
+              className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline"
             >
-              مشاهده تمام پلن‌ها و پنل مدارس
-              <ArrowLeft className="h-4 w-4" />
+              مقایسه کامل پلن‌ها و تعرفه دبیران
+              <ArrowLeft className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {plans.map((plan) => {
               const features: string[] = JSON.parse(plan.featuresJson || "[]");
               return (
                 <div
                   key={plan.id}
-                  className={`relative flex flex-col rounded-3xl border p-6 ${
+                  className={`flex flex-col rounded-2xl border p-6 ${
                     plan.isPopular
-                      ? "border-brand-500 bg-brand-50/30 shadow-xl shadow-brand-500/10"
-                      : "border-slate-200 bg-white"
+                      ? "border-brand-600 bg-brand-50/30"
+                      : "border-paper-200 bg-paper-50/40"
                   }`}
                 >
-                  {plan.isPopular && (
-                    <span className="absolute -top-3 left-6 rounded-full bg-brand-600 px-3 py-1 text-[11px] font-bold text-white">
-                      محبوب‌ترین انتخاب
-                    </span>
-                  )}
-                  <h3 className="text-base font-extrabold text-slate-900">{plan.title}</h3>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="text-2xl font-black text-slate-900">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-extrabold text-ink-950">{plan.title}</h3>
+                    {plan.isPopular && (
+                      <span className="rounded-md bg-terracotta-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                        به‌صرفه‌ترین
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mt-4 flex items-baseline gap-2 border-b border-paper-200 pb-4">
+                    <span className="text-2xl font-black text-ink-950 tabular-nums-fa">
                       {formatToman(plan.priceToman)}
                     </span>
                     {plan.originalPriceToman && (
-                      <span className="text-xs text-slate-400 line-through">
+                      <span className="text-xs text-ink-400 line-through tabular-nums-fa">
                         {formatToman(plan.originalPriceToman)}
                       </span>
                     )}
                   </div>
-                  <ul className="mt-5 flex-1 space-y-2.5 text-xs leading-6 text-slate-600">
+
+                  <ul className="mt-4 flex-1 space-y-2.5 text-xs leading-6 text-ink-600">
                     {features.map((feat, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-500" />
+                        <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600" />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
+
                   <Link
                     href="/pricing"
-                    className={`mt-6 block rounded-xl py-2.5 text-center text-sm font-bold transition ${
+                    className={`mt-6 block rounded-xl py-2.5 text-center text-xs font-bold transition ${
                       plan.isPopular
                         ? "bg-brand-600 text-white hover:bg-brand-700"
-                        : "bg-slate-900 text-white hover:bg-slate-800"
+                        : "border border-paper-300 bg-white text-ink-950 hover:border-ink-950"
                     }`}
                   >
-                    انتخاب و فعال‌سازی
+                    انتخاب پلن
                   </Link>
                 </div>
               );
@@ -373,52 +447,43 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Blog & Exam Budgeting */}
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between">
+      {/* EDITORIAL BLOG & EXAM BUDGETING LIST */}
+      <section className="py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-8 flex items-end justify-between border-b border-paper-200 pb-5">
             <div>
-              <h2 className="text-2xl font-black text-slate-900">
-                آخرین مطالب وبلاگ و بودجه‌بندی آزمون‌ها
-              </h2>
-              <p className="mt-1 text-sm text-slate-600">
-                راهنمای بودجه‌بندی قلم‌چی، ماز، گزینه دو و استراتژی کسب نمره ۲۰ در امتحان نهایی
-              </p>
+              <div className="text-xs font-bold text-terracotta-600">یادداشت‌ها و بودجه‌بندی</div>
+              <h2 className="mt-1 text-2xl font-black text-ink-950">مجله آموزشی آقای کنکور</h2>
             </div>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:text-brand-700"
+              className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline"
             >
-              همه مقالات
-              <ArrowLeft className="h-4 w-4" />
+              آرشیو مقالات
+              <ArrowLeft className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
             {recentPosts.map((post) => (
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 transition hover:border-brand-300 hover:shadow-lg"
+                className="group flex flex-col justify-between border-b border-paper-200 pb-6 transition"
               >
-                <div className="mb-3 flex items-center justify-between text-xs">
-                  <span className="rounded-lg bg-brand-50 px-2.5 py-1 font-bold text-brand-700">
-                    {post.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-slate-400">
-                    <Clock className="h-3.5 w-3.5" />
-                    {toPersianDigits(post.readingTimeMin)} دقیقه
-                  </span>
-                </div>
-                <h3 className="text-base font-bold leading-7 text-slate-900 group-hover:text-brand-600">
-                  {post.title}
-                </h3>
-                <p className="mt-2 flex-1 text-xs leading-6 text-slate-600">
-                  {post.excerpt}
-                </p>
-                <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600">
-                  مطالعه مقاله
-                  <ArrowLeft className="h-3.5 w-3.5 transition group-hover:-translate-x-1" />
+                <div>
+                  <div className="mb-2 flex items-center gap-3 text-[11px]">
+                    <span className="font-bold text-brand-600">{post.category}</span>
+                    <span className="text-paper-300">•</span>
+                    <span className="inline-flex items-center gap-1 text-ink-400">
+                      <Clock className="h-3 w-3" />
+                      {toPersianDigits(post.readingTimeMin)} دقیقه
+                    </span>
+                  </div>
+                  <h3 className="text-base font-extrabold leading-7 text-ink-950 group-hover:text-brand-600">
+                    {post.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-6 text-ink-600">{post.excerpt}</p>
                 </div>
               </Link>
             ))}
@@ -426,35 +491,38 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-16 bg-white border-t border-slate-200">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-2xl font-black text-slate-900">سوالات متداول</h2>
-          <div className="mt-8 space-y-4">
+      {/* NATIVE INTERACTIVE ACCORDION FAQ */}
+      <section className="border-t border-paper-200 bg-white py-16">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="mb-8 text-center text-2xl font-black text-ink-950">
+            پرسش‌های متداول داوطلبان و دبیران
+          </h2>
+          <div className="divide-y divide-paper-200 border-y border-paper-200">
             {[
               {
-                q: "تست رایگان ۲۴ ساعته شامل چه امکاناتی است؟",
-                a: "بلافاصله پس از ثبت‌نام با شماره موبایل، به مدت ۲۴ ساعت دسترسی تست رایگان برای بررسی بانک سوال، آزمون‌ساز شخصی، تمرین امتحان نهایی و کارنامه تحلیلی برای شما فعال می‌شود.",
+                q: "تست رایگان ۲۴ ساعته چطور فعال می‌شود؟",
+                a: "بلافاصله پس از ورود با شماره موبایل، بدون نیاز به وارد کردن اطلاعات بانکی، دسترسی ۲۴ ساعته برای استفاده از بانک سوال، آزمون‌ساز و کارنامه برای شما باز می‌شود.",
               },
               {
-                q: "آیا سوالات دارای پاسخ‌نامه تشریحی و فرمول استاندارد هستند؟",
-                a: "بله، تمامی تست‌های کنکور سراسری و تألیفی با پاسخ‌نامه کاملاً تشریحی و فرمول‌نویسی دقیق ریاضی، فیزیک و شیمی (با استاندارد KaTeX) در سامانه قرار دارند.",
+                q: "فرمول‌های ریاضی، فیزیک و شیمی در گوشی موبایل هم درست نمایش داده می‌شوند؟",
+                a: "بله، تمامی صورت سوالات و پاسخ‌های تشریحی با موتور استاندارد KaTeX و ایزوله‌سازی چپ‌به‌راست فرمول در دل متن فارسی رندر می‌شوند و هیچ به‌هم‌ریختگی در موبایل یا دسکتاپ ندارند.",
               },
               {
-                q: "دبیران و مشاوران چگونه می‌توانند آزمون اختصاصی یا PDF برگزار کنند؟",
-                a: "در پنل دبیر و مشاور می‌توانید کلاس بسازید، از بانک سوال آزمون طراحی کنید یا فایل دفترچه PDF به همراه کلید سوالات را ثبت کرده و آزمون هماهنگ با رتبه و تراز برگزار کنید.",
+                q: "دبیران چطور می‌توانند آزمون PDF برگزار کنند؟",
+                a: "در پنل دبیر کافیست کلاس بسازید، لینک فایل PDF دفترچه و کلید سوالات را وارد کنید تا دانش‌آموزان در پاسخ‌برگ دیجیتال شرکت کرده و کارنامه رتبه‌بندی و تراز کلاسی به‌صورت آنی صادر شود.",
               },
-            ].map((item) => (
-              <div
-                key={item.q}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5"
-              >
-                <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                  <ShieldCheck className="h-4 w-4 text-brand-600" />
-                  {item.q}
-                </div>
-                <p className="mt-2 text-xs leading-7 text-slate-600">{item.a}</p>
-              </div>
+              {
+                q: "آیا امکان تخفیف برای خرید اشتراک وجود دارد؟",
+                a: "بله، در صفحه تعرفه‌ها می‌توانید از کد تخفیف KONKOOR20 برای ۲۰ درصد تخفیف استفاده کنید.",
+              },
+            ].map((item, idx) => (
+              <details key={idx} className="group py-4" open={idx === 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-ink-950">
+                  <span>{item.q}</span>
+                  <ChevronDown className="h-4 w-4 shrink-0 text-ink-400 transition group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 text-xs leading-7 text-ink-600">{item.a}</p>
+              </details>
             ))}
           </div>
         </div>

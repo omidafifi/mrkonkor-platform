@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, ArrowLeft, BookOpen } from "lucide-react";
+import { Clock, ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { prisma } from "@/lib/db";
@@ -13,47 +13,38 @@ export default async function BlogIndexPage() {
   });
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-paper-50">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">
-            <BookOpen className="h-3.5 w-3.5" />
-            مجله آموزشی و بودجه‌بندی آزمون‌ها
-          </div>
-          <h1 className="mt-3 text-3xl font-black text-slate-900">
-            وبلاگ کنکور، بودجه‌بندی و امتحان نهایی
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-14 sm:px-6">
+        <div className="mb-10 border-b border-paper-200 pb-6">
+          <div className="text-xs font-bold text-terracotta-600">مجله آموزشی و بودجه‌بندی</div>
+          <h1 className="mt-1.5 text-3xl font-black text-ink-950">
+            یادداشت‌های کنکور، بودجه‌بندی و امتحان نهایی
           </h1>
-          <p className="mt-2 text-sm leading-7 text-slate-600">
-            مقالات تخصصی روش مطالعه، تحلیل آزمون‌های آزمایشی و راهنمای کسب نمره ۲۰ در امتحانات نهایی.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="divide-y divide-paper-200 border-b border-paper-200">
           {posts.map((post) => (
             <Link
               key={post.id}
               href={`/blog/${post.slug}`}
-              className="group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 transition hover:border-brand-300 hover:shadow-lg"
+              className="group grid grid-cols-1 gap-3 py-7 transition md:grid-cols-12 md:items-center"
             >
-              <div className="mb-3 flex items-center justify-between text-xs">
-                <span className="rounded-lg bg-brand-50 px-2.5 py-1 font-bold text-brand-700">
-                  {post.category}
-                </span>
-                <span className="inline-flex items-center gap-1 text-slate-400">
+              <div className="flex items-center gap-3 text-xs md:col-span-3 md:flex-col md:items-start md:gap-1">
+                <span className="font-bold text-brand-600">{post.category}</span>
+                <span className="inline-flex items-center gap-1 text-ink-400">
                   <Clock className="h-3.5 w-3.5" />
                   {toPersianDigits(post.readingTimeMin)} دقیقه مطالعه
                 </span>
               </div>
-              <h2 className="text-lg font-extrabold leading-8 text-slate-900 group-hover:text-brand-600">
-                {post.title}
-              </h2>
-              <p className="mt-2 flex-1 text-sm leading-7 text-slate-600">
-                {post.excerpt}
-              </p>
-              <div className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-brand-600">
-                ادامه مطلب
-                <ArrowLeft className="h-3.5 w-3.5" />
+              <div className="md:col-span-8">
+                <h2 className="text-lg font-extrabold leading-8 text-ink-950 group-hover:text-brand-600">
+                  {post.title}
+                </h2>
+                <p className="mt-1.5 text-xs leading-7 text-ink-600">{post.excerpt}</p>
+              </div>
+              <div className="hidden justify-end md:col-span-1 md:flex">
+                <ArrowLeft className="h-4 w-4 text-ink-400 transition group-hover:-translate-x-1 group-hover:text-brand-600" />
               </div>
             </Link>
           ))}

@@ -168,9 +168,9 @@ export function LiveExamClient({
   const doubtfulCount = Object.values(answers).filter((a) => a.isDoubtful).length;
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col">
+    <div className="min-h-screen bg-exam-grid flex flex-col">
       {/* Sticky Exam Topbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 shadow-sm">
+      <header className="sticky top-0 z-30 border-b border-paper-200 bg-white px-4 py-3">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <div>
             <h1 className="text-sm font-black text-slate-900 sm:text-base">{examTitle}</h1>
@@ -196,7 +196,7 @@ export function LiveExamClient({
             <button
               onClick={handleSubmit}
               disabled={submitting}
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-brand-700 disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
               {submitting ? "در حال تصحیح..." : "پایان و دریافت کارنامه"}
@@ -284,7 +284,7 @@ export function LiveExamClient({
           {/* Active Question Panel */}
           <div className="lg:col-span-8 space-y-4">
             {currentQuestion && (
-              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+              <div className="rounded-2xl border border-paper-300 bg-white p-6 sm:p-8">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="rounded-xl bg-slate-900 px-3 py-1 font-extrabold text-white">
@@ -408,7 +408,7 @@ export function LiveExamClient({
 
           {/* Digital Answer Sheet Sidebar */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-20 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+            <div className="sticky top-20 rounded-2xl border border-paper-300 bg-white p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-extrabold text-slate-900">پاسخ‌برگ دیجیتال</h2>
                 <span className="text-xs text-slate-500">

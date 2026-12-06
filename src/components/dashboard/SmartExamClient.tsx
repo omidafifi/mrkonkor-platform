@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BrainCircuit, Sparkles, Target, Zap } from "lucide-react";
+import { BrainCircuit, Target, Zap } from "lucide-react";
 import { toPersianDigits } from "@/lib/utils";
 
 interface MasteryRow {
@@ -45,92 +45,89 @@ export function SmartExamClient({ masteries }: { masteries: MasteryRow[] }) {
 
   return (
     <div className="space-y-6">
-      {/* Two Smart Exam Cards */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <div className="rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-600 to-indigo-700 p-6 text-white shadow-lg">
-          <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15">
-            <BrainCircuit className="h-6 w-6" />
+        <div className="rounded-2xl border border-brand-700 bg-brand-700 p-6 text-white">
+          <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
+            <BrainCircuit className="h-5 w-5" />
           </div>
-          <h2 className="text-lg font-black">آزمون هوشمند جبرانی (رفع نقاط ضعف)</h2>
-          <p className="mt-2 text-xs leading-6 text-violet-100">
-            موتور هوشمند به‌صورت خودکار مباحثی را که درصد تسلط شما در آن‌ها زیر ۷۰٪ است شناسایی کرده و یک آزمون ۸ سوالی هدفمند برای جبران آن‌ها می‌سازد.
+          <h2 className="text-base font-black">آزمون جبرانی مباحث ضعیف</h2>
+          <p className="mt-2 text-xs leading-6 text-brand-100">
+            مباحثی که درصد تسلط شما در آن‌ها کمتر از ۷۰٪ است به‌صورت خودکار انتخاب می‌شوند و یک آزمون ۸ سوالی هدفمند برایتان ساخته می‌شود.
           </p>
           <button
             disabled={loading}
             onClick={() => launchSmart("آزمون هوشمند جبرانی نقاط ضعف", 8)}
-            className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xs font-extrabold text-violet-700 shadow-sm hover:bg-violet-50 disabled:opacity-60"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-brand-800 hover:bg-paper-100 disabled:opacity-60"
           >
             <Target className="h-4 w-4" />
-            {loading ? "در حال تحلیل و ساخت آزمون..." : "شروع آزمون جبرانی هوشمند"}
+            {loading ? "در حال ساخت دفترچه..." : "شروع آزمون جبرانی"}
           </button>
         </div>
 
-        <div className="rounded-3xl border border-brand-200 bg-white p-6 shadow-sm">
-          <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
-            <Zap className="h-6 w-6" />
+        <div className="rounded-2xl border border-paper-200 bg-white p-6">
+          <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta-50 text-terracotta-600">
+            <Zap className="h-5 w-5" />
           </div>
-          <h2 className="text-lg font-black text-slate-900">آزمون سریع روزانه (تثبیت استریک)</h2>
-          <p className="mt-2 text-xs leading-6 text-slate-600">
-            یک آزمون کوتاه ۵ سوالی ترکیبی برای گرم‌کردن ذهن، حفظ استریک مطالعه روزانه و کسب امتیاز سریع در باشگاه پیشرفت.
+          <h2 className="text-base font-black text-ink-950">آزمون کوتاه روزانه (۵ تست)</h2>
+          <p className="mt-2 text-xs leading-6 text-ink-600">
+            برای گرم‌کردن ذهن، حفظ پیوستگی مطالعه روزانه و سنجش سریع بدون نیاز به تنظیمات دستی.
           </p>
           <button
             disabled={loading}
             onClick={() => launchSmart("آزمون سریع هوشمند روزانه", 5)}
-            className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 text-xs font-extrabold text-white shadow-sm hover:bg-brand-700 disabled:opacity-60"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-ink-950 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-ink-800 disabled:opacity-60"
           >
-            <Sparkles className="h-4 w-4" />
-            {loading ? "در حال آماده‌سازی..." : "شروع آزمون سریع ۵ سوالی"}
+            {loading ? "در حال آماده‌سازی..." : "شروع آزمون ۵ سوالی"}
           </button>
         </div>
       </div>
 
-      {/* Topic Mastery Heatmap */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h3 className="text-base font-extrabold text-slate-900">
-          نقشه حرارتی تسلط مباحث شما (Topic Mastery)
+      <div className="rounded-2xl border border-paper-200 bg-white p-6">
+        <h3 className="text-sm font-extrabold text-ink-950">
+          وضعیت تسلط مبحثی شما (Topic Mastery)
         </h3>
-        <p className="mt-1 text-xs text-slate-500">
-          الگوریتم آزمون هوشمند از این جدول برای اولویت‌بندی سوالات شما استفاده می‌کند.
+        <p className="mt-1 text-xs text-ink-600">
+          اولویت‌بندی سوالات در آزمون جبرانی بر اساس این جدول انجام می‌شود.
         </p>
 
         {masteries.length === 0 ? (
-          <div className="mt-6 rounded-2xl bg-slate-50 p-6 text-center text-xs text-slate-500">
-            هنوز داده‌ای ثبت نشده است. اولین آزمون هوشمند خود را شروع کنید تا نقشه تسلط شما شکل بگیرد.
+          <div className="mt-5 rounded-xl bg-paper-50 p-6 text-center text-xs text-ink-600">
+            هنوز داده‌ای ثبت نشده است. اولین آزمون را شروع کنید.
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {masteries.map((m) => (
               <div
                 key={m.topicId}
-                className="rounded-2xl border border-slate-100 bg-slate-50/80 p-4"
+                className="rounded-xl border border-paper-200 bg-paper-50/70 p-4"
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-extrabold text-slate-900">{m.topicTitle}</div>
-                    <div className="text-[11px] text-slate-500">
-                      {m.subjectName} • {toPersianDigits(m.totalAnswered)} پاسخ ثبت‌شده
+                    <div className="text-xs font-extrabold text-ink-950">{m.topicTitle}</div>
+                    <div className="text-[11px] text-ink-600">
+                      {m.subjectName} • {toPersianDigits(m.totalAnswered)} پاسخ
                     </div>
                   </div>
                   <span
-                    className={`rounded-xl px-2.5 py-1 text-xs font-black ${
+                    className={`rounded-md px-2 py-0.5 text-xs font-black tabular-nums-fa ${
                       m.masteryScore < 50
-                        ? "bg-rose-100 text-rose-700"
+                        ? "bg-[#FDEFEF] text-[#B83232]"
                         : m.masteryScore < 75
-                        ? "bg-amber-100 text-amber-800"
-                        : "bg-emerald-100 text-emerald-700"
+                        ? "bg-terracotta-50 text-terracotta-600"
+                        : "bg-brand-50 text-brand-700"
                     }`}
                   >
                     {toPersianDigits(Math.round(m.masteryScore))}٪
                   </span>
                 </div>
-                <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-paper-200">
                   <div
                     className={`h-full rounded-full ${
                       m.masteryScore < 50
-                        ? "bg-rose-500"
+                        ? "bg-[#B83232]"
                         : m.masteryScore < 75
-                        ? "bg-amber-500"
-                        : "bg-emerald-500"
+                        ? "bg-terracotta-500"
+                        : "bg-brand-600"
                     }`}
                     style={{ width: `${Math.max(8, m.masteryScore)}%` }}
                   />

@@ -85,7 +85,7 @@ export default async function ReportDetailPage({
         </div>
         <Link
           href="/dashboard/smart-exam"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-700"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-700"
         >
           <BrainCircuit className="h-4 w-4" />
           ساخت آزمون جبرانی از غلط‌ها
@@ -94,20 +94,20 @@ export default async function ReportDetailPage({
 
       {/* Top KPI Cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-        <div className="rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-600 p-5 text-white shadow-md">
+        <div className="rounded-2xl bg-brand-700 p-5 text-white">
           <div className="text-xs text-brand-100">تراز کل</div>
-          <div className="mt-1 text-3xl font-black">
+          <div className="mt-1 text-3xl font-black tabular-nums-fa">
             {toPersianDigits(attempt.taraz.toLocaleString("en-US"))}
           </div>
           {attempt.rank && (
-            <div className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-amber-300">
+            <div className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-terracotta-100">
               <Award className="h-3.5 w-3.5" />
               رتبه {toPersianDigits(attempt.rank)}
             </div>
           )}
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-paper-200 bg-white p-5">
           <div className="text-xs text-slate-500">درصد کل</div>
           <div className="mt-1 text-2xl font-black text-slate-900">
             {toPersianDigits(attempt.scorePercent)}٪

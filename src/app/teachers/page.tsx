@@ -1,45 +1,36 @@
 import Link from "next/link";
-import {
-  Users,
-  FileUp,
-  Target,
-  CalendarRange,
-  BarChart3,
-  Share2,
-  ArrowLeft,
-  CheckCircle2,
-} from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export default function TeachersLandingPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-paper-50">
       <SiteHeader />
       <main className="flex-1">
-        <section className="bg-gradient-to-b from-slate-900 to-indigo-950 py-20 text-white">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <section className="bg-exam-grid-dark border-b border-white/10 py-16 text-white">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-3xl space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold text-brand-200">
-                حساب اختصاصی دبیران، مشاوران تحصیلی و مدارس
-              </span>
-              <h1 className="text-3xl font-black leading-snug sm:text-5xl">
-                کلاس خود را هوشمند مدیریت کنید و آزمون‌های هماهنگ دقیق برگزار کنید
+              <div className="inline-block border-r-2 border-terracotta-500 pr-3 text-xs font-bold text-paper-300">
+                پنل تخصصی دبیران، مشاوران تحصیلی و مدارس
+              </div>
+              <h1 className="text-3xl font-black leading-snug sm:text-4xl">
+                آزمون هماهنگ برگزار کنید، تراز کلاسی بگیرید و ضعف هر دانش‌آموز را دقیق رصد کنید
               </h1>
-              <p className="text-base leading-8 text-slate-300">
-                بدون دردسر تصحیح دستی و اکسل! از بانک سوال آزمون بسازید یا دفترچه PDF خود را آپلود کنید، کارنامه تراز و رتبه کلاسی تحویل بگیرید و برای مباحث ضعیف هر دانش‌آموز آزمون اختصاصی بفرستید.
+              <p className="text-sm leading-8 text-paper-300/80">
+                از انتخاب سوال از بانک کنکور و آپلود دفترچه PDF تا ساخت خودکار آزمون جبرانی برای مباحث ضعیف هر دانش‌آموز و تعریف برنامه راهبردی کلاس.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/auth"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-brand-500 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-600"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-ink-950 transition hover:bg-paper-100"
                 >
-                  ورود به پنل دبیر و مشاور (دمو فعال)
+                  ورود به پنل دبیر (حساب دمو فعال)
                   <ArrowLeft className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/pricing"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
+                  className="rounded-xl border border-white/20 px-5 py-3 text-xs font-bold text-white transition hover:bg-white/10"
                 >
                   مشاهده تعرفه سازمانی
                 </Link>
@@ -48,71 +39,66 @@ export default function TeachersLandingPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {[
               {
-                icon: Users,
-                title: "مدیریت کلاس‌ها و پیگیری فعالیت",
-                desc: "ایجاد کلاس‌های جداگانه برای هر پایه، عضویت دانش‌آموزان با کد کلاس و رصد تعداد تست، استریک و وضعیت پیشرفت هر فرد.",
+                num: "۰۱",
+                title: "کلاس‌بندی و کد عضویت اختصاصی",
+                desc: "برای هر پایه و مدرسه کلاس مجزا بسازید و با یک کد دعوت دانش‌آموزان را وارد کلاس کنید.",
               },
               {
-                icon: Target,
-                title: "آزمون اختصاصی از مباحث ضعیف",
-                desc: "سیستم مباحثی را که دانش‌آموز در آن‌ها درصد پایینی دارد شناسایی می‌کند تا با یک کلیک آزمون جبرانی برای او ارسال کنید.",
+                num: "۰۲",
+                title: "آزمون دفترچه‌ای PDF + کلید",
+                desc: "فایل PDF سوالات اختصاصی خود را بارگذاری کنید، کلید را ثبت نمایید و پاسخ‌برگ آنلاین بگیرید.",
               },
               {
-                icon: FileUp,
-                title: "آزمون با فایل PDF + کلید",
-                desc: "اگر سوالات اختصاصی خود را در قالب فایل PDF دارید، به‌سادگی بارگذاری کنید، کلید را وارد نمایید و پاسخ‌برگ آنلاین تحویل بگیرید.",
+                num: "۰۳",
+                title: "آزمون از مباحث ضعیف هر دانش‌آموز",
+                desc: "با یک کلیک روی نام هر دانش‌آموز، از مباحثی که درصد پایینی داشته آزمون جبرانی بفرستید.",
               },
               {
-                icon: Share2,
+                num: "۰۴",
                 title: "طراحی آزمون اشتراکی چند دبیر",
-                desc: "دبیران زیست، شیمی، فیزیک و ریاضی یک مدرسه می‌توانند به‌صورت همزمان سوالات درس خود را در یک آزمون جامع هماهنگ اضافه کنند.",
+                desc: "دبیران دروس مختلف مدرسه می‌توانند سوالات خود را در یک آزمون هماهنگ جامع تجمیع کنند.",
               },
               {
-                icon: CalendarRange,
+                num: "۰۵",
                 title: "تعریف برنامه راهبردی",
-                desc: "برنامه هفتگی و بودجه‌بندی کلاس را ثبت کنید تا دانش‌آموزان دقیقاً بدانند در هر مرحله کدام فصل‌ها را باید مطالعه و تمرین کنند.",
+                desc: "بودجه‌بندی هفتگی کلاس را ثبت کنید تا دانش‌آموزان دقیقاً طبق نقشه راه شما پیش بروند.",
               },
               {
-                icon: BarChart3,
-                title: "رتبه‌بندی، تراز و کارنامه کلاسی",
-                desc: "بلافاصله پس از پایان آزمون، تراز واقعی بر اساس میانگین و انحراف معیار کلاس و کارنامه تفکیکی درس‌به‌درس تولید می‌شود.",
+                num: "۰۶",
+                title: "محاسبه تراز و رتبه‌بندی کلاسی",
+                desc: "پس از پایان بازه آزمون، تراز واقعی بر اساس میانگین و انحراف معیار کلاس صادر می‌شود.",
               },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
-                >
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
-                  <p className="mt-2 text-xs leading-7 text-slate-600">{item.desc}</p>
-                </div>
-              );
-            })}
+            ].map((item) => (
+              <div
+                key={item.num}
+                className="rounded-2xl border border-paper-200 bg-white p-6"
+              >
+                <div className="text-xs font-black text-terracotta-600">{item.num}</div>
+                <h3 className="mt-2 text-sm font-extrabold text-ink-950">{item.title}</h3>
+                <p className="mt-2 text-xs leading-7 text-ink-600">{item.desc}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="mt-12 rounded-3xl border border-brand-200 bg-brand-50/50 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-base font-extrabold text-slate-900">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                آماده تست پنل دبیر هستید؟
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-brand-200 bg-brand-50/60 p-6 sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-sm font-extrabold text-ink-950">
+                <Check className="h-4 w-4 text-brand-600" />
+                همین الان پنل دبیر را با دیتای واقعی تست کنید
               </div>
-              <p className="text-xs leading-6 text-slate-600">
-                در صفحه ورود کافیست روی دکمه «ورود سریع دبیر / مشاور» کلیک کنید تا کلاس نمونه و دانش‌آموزان آن را ببینید.
+              <p className="text-xs text-ink-600">
+                در صفحه ورود روی دکمه «دبیر / مشاور» کلیک کنید تا کلاس نمونه SHARIF-1405 را ببینید.
               </p>
             </div>
             <Link
               href="/auth"
-              className="shrink-0 rounded-2xl bg-brand-600 px-6 py-3 text-sm font-bold text-white hover:bg-brand-700"
+              className="shrink-0 rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-700"
             >
-              تست پنل دبیر
+              ورود به پنل دبیر
             </Link>
           </div>
         </section>
