@@ -281,17 +281,24 @@ export default function AuthPage() {
         </div>
       </div>
 
-      {/* Left Column: Deep Teal Academic Editorial Panel */}
-      <div className="hidden flex-col justify-between bg-brand-700 p-12 text-white lg:col-span-5 lg:flex bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:28px_28px]">
-        <div className="text-xs font-bold text-brand-200">
+      {/* Left Column: Photo-Backed Deep Teal Editorial Panel */}
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-ink-950 p-12 text-white lg:col-span-5 lg:flex">
+        <img
+          src="/images/student-focus.jpg"
+          alt="فضای مطالعه آرام آقای کنکور"
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,92,82,0.82)_0%,rgba(20,24,31,0.92)_100%)]" />
+
+        <div className="relative z-10 text-xs font-bold text-brand-200">
           سامانه جامع آمادگی کنکور ۱۴۰۵ و امتحانات نهایی
         </div>
 
-        <div className="space-y-6">
+        <div className="relative z-10 space-y-6">
           <h2 className="text-2xl font-black leading-10">
             هر تست را دقیق تحلیل کنید؛ نقاط ضعف خود را قبل از جلسه اصلی بشناسید.
           </h2>
-          <ul className="space-y-3.5 text-xs leading-6 text-brand-100">
+          <ul className="space-y-3.5 text-xs leading-6 text-paper-100/90">
             {[
               "بانک تست تفکیک‌شده تا زیرمبحث با پاسخ تشریحی استاندارد",
               "آزمون‌ساز زمان‌دار با نمره منفی کنکور و ردیابی سوالات شک‌دار",
@@ -306,7 +313,7 @@ export default function AuthPage() {
           </ul>
         </div>
 
-        <div className="border-t border-white/15 pt-5 text-xs text-brand-200">
+        <div className="relative z-10 border-t border-white/15 pt-5 text-xs text-paper-200/80">
           پشتیبانی همه‌روزه از ۹ تا ۲۱ — ۰۲۱-۹۱۰۹۰۰۰۰
         </div>
       </div>
