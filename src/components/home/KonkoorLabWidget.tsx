@@ -177,13 +177,13 @@ export function KonkoorLabWidget({
           </h2>
         </div>
 
-        <div className="inline-flex rounded-xl border border-paper-300 bg-white p-1">
+        <div className="inline-flex rounded-full border border-paper-300 bg-white p-1 shadow-sm">
           <button
             type="button"
             onClick={() => setActiveTab("simulator")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
               activeTab === "simulator"
-                ? "bg-brand-600 text-white"
+                ? "btn-glossy text-white"
                 : "text-ink-600 hover:text-ink-950"
             }`}
           >
@@ -193,9 +193,9 @@ export function KonkoorLabWidget({
           <button
             type="button"
             onClick={() => setActiveTab("challenge")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
               activeTab === "challenge"
-                ? "bg-brand-600 text-white"
+                ? "btn-glossy text-white"
                 : "text-ink-600 hover:text-ink-950"
             }`}
           >
@@ -367,7 +367,7 @@ export function KonkoorLabWidget({
 
             <Link
               href="/auth"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-ink-950 py-3.5 text-xs font-extrabold text-white transition hover:bg-brand-700"
+              className="btn-glossy flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-xs font-extrabold text-white"
             >
               ساخت برنامه تست‌زنی برای رسیدن به این تراز
               <ArrowLeft className="h-4 w-4" />

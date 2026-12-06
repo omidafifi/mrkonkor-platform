@@ -40,6 +40,44 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Botostart-inspired tactile glossy pill button adapted to Persian Teal */
+.btn-glossy {
+  background: linear-gradient(180deg, #1a7a6d 0%, #0f5c52 55%, #0b473f 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -2px 4px rgba(4, 28, 25, 0.25),
+    0 10px 24px -10px rgba(15, 92, 82, 0.55);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn-glossy:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(4, 28, 25, 0.28),
+    0 14px 28px -10px rgba(15, 92, 82, 0.65);
+}
+
+.btn-glossy:active {
+  transform: translateY(0px);
+}
+
+/* Luminous tactile helper orb (harmonized with Persian Teal & Terracotta) */
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.helper-orb {
+  background: radial-gradient(circle at 32% 28%, #72b2a6 0%, #0f5c52 46%, #c85a2b 84%, #14181f 100%);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.55),
+    0 12px 28px -6px rgba(15, 92, 82, 0.55);
+  animation: orbFloat 3.6s ease-in-out infinite;
+}
+
 /* Clean LTR math isolation inside RTL Persian prose */
 .katex-inline,
 .katex-block {

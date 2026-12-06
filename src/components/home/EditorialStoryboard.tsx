@@ -169,7 +169,7 @@ export function EditorialStoryboard() {
             </span>
             <Link
               href={current.ctaHref}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-700"
+              className="btn-glossy inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-extrabold text-white"
             >
               {current.ctaLabel}
               <ArrowLeft className="h-3.5 w-3.5" />

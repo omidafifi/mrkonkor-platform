@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { FloatingHelperOrb } from "@/components/ui/FloatingHelperOrb";
 
 export function SiteFooter() {
   return (
@@ -104,6 +105,7 @@ export function SiteFooter() {
           <p>توسعه‌یافته برای کنکور سراسری و امتحانات نهایی</p>
         </div>
       </div>
+      <FloatingHelperOrb />
     </footer>
   );
 }

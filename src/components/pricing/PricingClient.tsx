@@ -71,12 +71,12 @@ export function PricingClient({
   return (
     <div className="space-y-8">
       <div className="flex justify-center">
-        <div className="inline-flex rounded-xl border border-paper-300 bg-white p-1">
+        <div className="inline-flex rounded-full border border-paper-300 bg-white p-1.5 shadow-[0_8px_24px_-12px_rgba(20,24,31,0.14)]">
           <button
             onClick={() => setAudience("STUDENT")}
-            className={`rounded-lg px-5 py-2 text-xs font-bold transition ${
+            className={`rounded-full px-5 py-2 text-xs font-bold transition ${
               audience === "STUDENT"
-                ? "bg-brand-600 text-white"
+                ? "btn-glossy text-white"
                 : "text-ink-600 hover:text-ink-950"
             }`}
           >
@@ -84,9 +84,9 @@ export function PricingClient({
           </button>
           <button
             onClick={() => setAudience("TEACHER")}
-            className={`rounded-lg px-5 py-2 text-xs font-bold transition ${
+            className={`rounded-full px-5 py-2 text-xs font-bold transition ${
               audience === "TEACHER"
-                ? "bg-brand-600 text-white"
+                ? "btn-glossy text-white"
                 : "text-ink-600 hover:text-ink-950"
             }`}
           >
@@ -139,10 +139,10 @@ export function PricingClient({
                 setSelectedPlan(plan);
                 setError("");
               }}
-              className={`mt-6 w-full rounded-xl py-2.5 text-xs font-bold transition ${
+              className={`mt-6 w-full rounded-full py-3 text-xs font-extrabold transition ${
                 plan.isPopular
-                  ? "bg-brand-600 text-white hover:bg-brand-700"
-                  : "border border-paper-300 bg-paper-50 text-ink-950 hover:border-ink-950 hover:bg-white"
+                  ? "btn-glossy text-white"
+                  : "border border-paper-300 bg-paper-50 text-ink-950 hover:border-brand-600 hover:bg-brand-50/40"
               }`}
             >
               انتخاب و پرداخت با زرین‌پال
